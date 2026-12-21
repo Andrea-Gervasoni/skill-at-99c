@@ -27,7 +27,7 @@ I'm not saying the paper is wrong. I had less data and a smaller sample, and I r
 
 First I wrote the test as a Python package and tried it on fake traders where I already knew the answer. I found three bugs along the way and eventually wrote 87 tests for the package.
 
-The data is the public Polymarket history on Hugging Face (`SII-WANGZJ/Polymarket_data`, commit `73bc1adc`): 1,266,885,846 fills in a 45.8 GB table. With DuckDB I rebuilt every account's trades per event, converted NO trades to YES terms, read outcomes from the final prices (45 ambiguous markets dropped) and removed market makers with the paper's rule.
+The data is the public Polymarket history on Hugging Face (`SII-WANGZJ/Polymarket_data`, commit `73bc1adc`, since removed by its authors; release `v2026-12-14` gives the same counts): 1,266,885,846 fills in a 45.8 GB table. With DuckDB I rebuilt every account's trades per event, converted NO trades to YES terms, read outcomes from the final prices (45 ambiguous markets dropped) and removed market makers with the paper's rule.
 
 The full 2023–2025 run crashed my laptop twice for lack of memory, so I cut it down to November–December 2025. That left 82,568 eligible accounts. I drew 5,000 of them in a fixed order (4,850 with at least one buy) and gave each 1,000 sign flips, seed 20261031, mid-p value. Those 5,000 accounts made the 1,848,270 trades I keep mentioning.
 
@@ -39,7 +39,9 @@ The full 2023–2025 run crashed my laptop twice for lack of memory, so I cut it
 
 ## What came next
 
-I replaced the fair coin with one weighted by the price paid. On the same accounts, the share called skilled at 99¢ or more goes from 87.3% to 0.0%. Part of that zero is arithmetic, because a perfect record at 99¢ needs 230 events before the new test can flag it. The rules, results and failed tests are in [the research repository](https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication/tree/main/iterate).
+I replaced the fair coin with one weighted by the price paid. On the same accounts, the share called skilled at 99¢ or more goes from 87.3% to 0.0%. Part of that zero is arithmetic, because a perfect record at 99¢ needs 230 events before that test can flag it.
+
+The weighted coin had a hole too: it looks only at bets held to the end, so selling the losers early is enough to pass it. The latest version gives every trader a one-dollar shadow that copies each new position and each sale. On 13,434 accounts, 2.0% beat the prices, and 38% of those who had done it before did it again. The rules, results and failed tests are in [the research repository](https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication/tree/main/iterate).
 
 This site still shows the first version.
 
