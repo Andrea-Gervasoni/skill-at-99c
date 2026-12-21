@@ -6,7 +6,7 @@ I'm a high-school student in Italy and this is my TKS project. It started simple
 
 - Live site: https://andrea-gervasoni.github.io/skill-at-99c/
 - Article: [on Medium](https://medium.com/@gervandre09/i-rebuilt-a-skill-test-on-1-8-million-polymarket-trades-it-called-a-7-cent-profit-skill-1e2cf6bf2562)
-- The research code, with the test, the data pipeline and 87 tests: [polymarket-skill-test-replication](https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication)
+- The research code, with the test, the data pipeline and the test suite: [polymarket-skill-test-replication](https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication)
 
 ![Skill at 99¢](assets/og.png)
 
@@ -35,7 +35,13 @@ The full 2023–2025 run crashed my laptop twice for lack of memory, so I cut it
 
 - I only have two months of data. The paper has three years.
 - The standard error is about half a percentage point.
-- 126 of the 150 accounts with no buys at all are flagged skilled too. I have no explanation yet.
+- ~~126 of the 150 accounts with no buys at all are flagged skilled too.~~ Answered in December 2026: they bought NO at high prices. My table stores every trade in YES terms, so buying NO at 99¢ is recorded as selling YES at 1¢.
+
+## What came next
+
+I replaced the fair coin with one weighted by the price paid. On the same accounts, the share called skilled at 99¢ or more goes from 87.3% to 0.0%. Part of that zero is arithmetic, because a perfect record at 99¢ needs 230 events before the new test can flag it. The rules, results and failed tests are in [the research repository](https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication/tree/main/iterate).
+
+This site still shows the first version.
 
 ## The site
 
