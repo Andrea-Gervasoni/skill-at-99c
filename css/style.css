@@ -780,6 +780,7 @@ body:not(.is-loading) .loader > * { visibility: hidden; transition: visibility 0
 .try__btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .pill { font-size: var(--t-ui); padding: 8px 18px 9px; border-radius: 999px; background: var(--ink); color: var(--paper); transition: transform var(--d-micro) var(--ease-out), background-color var(--d-micro); }
 .pill:hover { transform: translateY(-1px); background: var(--green); }
+.pill--go { display: inline-block; margin-top: 20px; padding: 12px 26px 13px; text-decoration: none; }
 .pill--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .pill--ghost:hover { background: rgba(20, 20, 18, .06); }
 .try__tally { margin-top: 10px; min-height: 1.4em; font-size: var(--t-body); color: var(--grey-ink); }

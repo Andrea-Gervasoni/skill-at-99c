@@ -44,7 +44,7 @@ I replaced the fair coin with one weighted by the price paid. On the same accoun
 
 The weighted coin had a hole too: it looks only at bets held to the end, so selling the losers early is enough to pass it. The latest version gives every trader a one-dollar shadow that copies each new position and each sale. On 13,434 accounts, 2.0% beat the prices, and 38% of those who had done it before did it again. The rules, results and failed tests are in [the research repository](https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication/tree/main/iterate).
 
-The main page still shows the first version. [`shadow/`](shadow/) lets you attack the last two: 200 invented traders, your selling rule, both verdicts. I tried 100 rules myself. All 18 that sell only losers or only winners fool the weighted coin, and none pushes the shadow above the 5% that luck is allowed.
+The main page still shows the first version. [`shadow/`](shadow/) lets you attack the last two: 100 invented traders, your selling rule, both verdicts. Below that it shows why one test falls for the trick, what became of each dollar, and the 13,434 real accounts one dot at a time. I tried 100 rules myself. All 18 that sell only losers or only winners fool the weighted coin, and none pushes the shadow above the 5% that luck is allowed.
 
 ## The site
 
