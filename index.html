@@ -232,7 +232,7 @@
             <div class="fig__big"><span class="fig__num num">59.25%</span><span class="fig__lab">of favourite buyers with no skill are flagged skilled, in synthetic data</span></div>
             <div class="fig__bar num"><span class="fig__name">Synthetic: share flagged skilled, by trades per account</span><span class="fig__read" data-read></span></div>
             <div class="fig__plot" data-plot></div>
-            <figcaption class="fig__note num">Synthetic data, fluke_test package. Planted edge: 400 accounts per point that always buy at 5–85¢ and win 10 points more often than the price implies. Pure noise: 2,000 accounts of 20 trades, random direction (KS p = 0.273; 0 survive BH). Favourite buyers: 400 accounts, 10 buys at 90–99¢, no skill; all 237 flagged survive BH. B = 1,000.</figcaption>
+            <figcaption class="fig__note num">Synthetic data, skill_test package. Planted edge: 400 accounts per point that always buy at 5–85¢ and win 10 points more often than the price implies. Pure noise: 2,000 accounts of 20 trades, random direction (KS p = 0.273; 0 survive BH). Favourite buyers: 400 accounts, 10 buys at 90–99¢, no skill; all 237 flagged survive BH. B = 1,000.</figcaption>
           </figure>
         </li>
         <li class="step">
@@ -417,6 +417,7 @@
     <div class="grid">
       <h2 id="next-title" class="sec__title">Next: a test that knows a <span class="num">99¢</span> share can lose <span class="num">99¢</span>.</h2>
       <p class="sec__dek">Instead of flipping signs, replay every event with a weighted coin that lands the way the price says: at <span class="num">99¢</span> the share loses one time in a hundred, and then it costs the full <span class="num">99¢</span>. Each account is compared with <span class="num">1,000</span> traders who took the same risks with no skill. Skill that still shows above <span class="num">90¢</span> would be real; what disappears was the price.</p>
+      <p class="sec__dek" data-shadow-dek>I built it in December, and it had a hole of its own. <a href="shadow/">Try to fool the test that replaced it</a>.</p>
       <div class="repro">
         <p class="repro__label num">Reproduce</p>
         <pre class="repro__code num"><code data-type>python run_full.py --start-epoch 1761955200 --out trade_table_novdec2025.parquet &amp;&amp; python analyze_results.py trade_table_novdec2025.parquet</code><span class="t-caret" aria-hidden="true"></span></pre>

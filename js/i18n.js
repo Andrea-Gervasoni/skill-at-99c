@@ -415,6 +415,8 @@ export function translatePage(root = document) {
     else el.innerHTML = nums(esc(it));
     if (hint) { el.append(' '); el.appendChild(hint); } // the hint keeps its own line, set in code
   });
+  const dek = root.querySelector('[data-shadow-dek]');
+  if (dek) dek.innerHTML = 'L’ho costruito a dicembre, e aveva un buco anche lui. <a href="shadow/?lang=it">Prova a ingannare il test che l’ha sostituito</a>.';
 }
 
 // the switch: remembered, and the page is rebuilt in the other language

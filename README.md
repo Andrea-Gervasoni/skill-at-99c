@@ -5,6 +5,7 @@ Pay 99¢ for a contract that pays $1. If you win you make a cent, if you lose yo
 I'm a high-school student in Italy and this is my TKS project. It started simple. A 2026 paper (Gómez-Cram, Guo, Jensen and Kung) says a sign-randomization test can tell skilled Polymarket traders from lucky ones, and I wanted to see if I could get the same numbers. I couldn't. Mine came out almost backwards, and most of the project turned into finding out why.
 
 - Live site: https://andrea-gervasoni.github.io/skill-at-99c/
+- **New: [Try to fool the shadow](https://andrea-gervasoni.github.io/skill-at-99c/shadow/)**, a page where you invent a selling rule and see which skill test it fools
 - Article: [on Medium](https://medium.com/@gervandre09/i-rebuilt-a-skill-test-on-1-8-million-polymarket-trades-it-called-a-7-cent-profit-skill-1e2cf6bf2562)
 - The research code, with the test, the data pipeline and the test suite: [polymarket-skill-test-replication](https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication)
 
@@ -43,7 +44,7 @@ I replaced the fair coin with one weighted by the price paid. On the same accoun
 
 The weighted coin had a hole too: it looks only at bets held to the end, so selling the losers early is enough to pass it. The latest version gives every trader a one-dollar shadow that copies each new position and each sale. On 13,434 accounts, 2.0% beat the prices, and 38% of those who had done it before did it again. The rules, results and failed tests are in [the research repository](https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication/tree/main/iterate).
 
-This site still shows the first version.
+The main page still shows the first version. [`shadow/`](shadow/) lets you attack the last two: 200 invented traders, your selling rule, both verdicts. I tried 100 rules myself. All 18 that sell only losers or only winners fool the weighted coin, and none pushes the shadow above the 5% that luck is allowed.
 
 ## The site
 
@@ -56,6 +57,8 @@ python3 -m http.server 8000
 ```
 
 Then go to http://localhost:8000.
+
+`node tests/shadow_parity.mjs` checks that the model of the shadow page gives the same numbers as the Python package, on 40 random accounts, and the same shares as the published simulation.
 
 ## Credits
 

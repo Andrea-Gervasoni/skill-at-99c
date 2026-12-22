@@ -344,7 +344,7 @@
     "description": "one trader, 20 events; states: fav99 (q=0.99, 0 losses), fav99loss (q=0.99, 1 loss), fair50 (q=0.5); 1000 sign flips; mulberry32 PRNG seeded 20261031+round(q*1000); compute p in page"
   },
   "method": {
-    "source_note": "From the research folder (fluke): README of the fluke_test package, polymarket_data_plan.md, novdec2025.log and per_account_trade_table_novdec2025.csv.",
+    "source_note": "From the research folder: README of the skill_test package, polymarket_data_plan.md, novdec2025.log and per_account_trade_table_novdec2025.csv.",
     "paper": {
       "title": "Prediction Market Accuracy: Crowd Wisdom or Informed Minority?",
       "date": "2026-06-25",
