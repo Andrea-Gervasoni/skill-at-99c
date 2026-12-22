@@ -4,7 +4,7 @@
 // flips its sign. Each card names a scene; switching scene
 // sends every piece to its new place along a short arc, so the cards read as one object.
 import * as THREE from './vendor/three.module.min.js';
-import { t } from './i18n.js?v=20261222d';
+import { t } from './i18n.js?v=20261222e';
 
 // tints over the silver photo: green patina for skilled/YES, bright silver for anti-skilled/NO, dark for the loss
 const GREEN = 0x6f9f78, INK = 0x4a4a48, GREY = 0xf2f2f2, GREEN_SOFT = 0xb9d0bc, GREY_SOFT = 0xfafafa;

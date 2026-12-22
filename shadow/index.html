@@ -17,7 +17,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="shadow.css?v=20261222d">
+<link rel="stylesheet" href="shadow.css?v=20261222e">
 </head>
 <body>
 <nav class="nav is-dark" data-nav>
@@ -112,7 +112,55 @@
         <figure><canvas data-hundred="38" role="img"></canvas><figcaption><b>38 <span data-t="of">in 100</span></b><span data-t="agA">of those 310 did it again (119 accounts)</span></figcaption></figure>
         <figure><canvas data-hundred="1" role="img"></canvas><figcaption><b>1 <span data-t="of">in 100</span></b><span data-t="agB">of everyone else did it (1.2%)</span></figcaption></figure>
       </div>
-      <p class="links"><a href="https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication/tree/main/iterate" data-t="lCode">See the rules, the code and what failed</a><a href="../" data-home data-t="lHome">See all four phases</a></p>
+    </div>
+  </section>
+
+  <section class="before">
+    <div class="wrap">
+      <h2 data-t="gH">What I predicted, before looking</h2>
+      <p class="lead" data-t="gP">I wrote six predictions before testing the trades from October to December. Four were right, two were wrong. The green band is what I predicted, the dot is what happened. Points are percentage points: from 15% to 38% is 23 points.</p>
+      <ol class="guesses">
+        <li class="guess" style="--a:16.7%;--w:83.3%;--v:77.3%" data-guess>
+          <p data-t="g1">The old test is harsh on accounts that often sell at a gain. It says “worse than luck” at least 5 points more often for them than for the accounts that do it least.</p>
+          <div class="guess__scale" data-scale><span class="guess__band"></span><span class="guess__dot"><b data-t="g1v">23.2 points more</b></span><i class="guess__zero">0</i><i class="guess__said" data-t="g1b">5 or more</i></div>
+          <strong data-t="gR">Right</strong>
+        </li>
+        <li class="guess" style="--a:0.0%;--w:100.0%;--v:49.7%" data-guess>
+          <p data-t="g2">Yet those same accounts are more often in profit.</p>
+          <div class="guess__scale" data-scale><span class="guess__band"></span><span class="guess__dot"><b data-t="g2v">14.9 points more</b></span><i class="guess__said" data-t="g2b">more than 0</i></div>
+          <strong data-t="gR">Right</strong>
+        </li>
+        <li class="guess" style="--a:12.5%;--w:87.5%;--v:82.2%" data-guess>
+          <p data-t="g3">Accounts that beat the prices once do it again at least 5 times as often as the others do it.</p>
+          <div class="guess__scale" data-scale><span class="guess__band"></span><span class="guess__dot"><b data-t="g3v">33 times</b></span><i class="guess__zero">0</i><i class="guess__said" data-t="g3b">5 or more</i></div>
+          <strong data-t="gR">Right</strong>
+        </li>
+        <li class="guess" style="--a:50.0%;--w:50.0%;--v:69.0%" data-guess>
+          <p data-t="g4">More than 95% of the accounts get no verdict.</p>
+          <div class="guess__scale" data-scale><span class="guess__band"></span><span class="guess__dot"><b data-t="g4v">96.9%</b></span><i class="guess__zero">90%</i><i class="guess__said" data-t="g4b">more than 95%</i></div>
+          <strong data-t="gR">Right</strong>
+        </li>
+        <li class="guess is-wrong" style="--a:12.0%;--w:28.0%;--v:80.8%" data-guess>
+          <p data-t="g5">Between 0.3% and 1% of the accounts beat the prices.</p>
+          <div class="guess__scale" data-scale><span class="guess__band"></span><span class="guess__dot"><b data-t="g5v">2.0%</b></span><i class="guess__zero">0</i><i class="guess__said" data-t="g5b">0.3% to 1%</i></div>
+          <strong data-t="gW">Wrong</strong>
+        </li>
+        <li class="guess is-wrong" style="--a:0.0%;--w:25.0%;--v:65.6%" data-guess>
+          <p data-t="g6">The shadow says “worse than luck” about equally often for the accounts that sell most and least often at a gain: less than 2 points apart.</p>
+          <div class="guess__scale" data-scale><span class="guess__band"></span><span class="guess__dot"><b data-t="g6v">5.25 points</b></span><i class="guess__said" data-t="g6b">less than 2</i></div>
+          <strong data-t="gW">Wrong</strong>
+        </li>
+      </ol>
+      <div class="lesson">
+        <h3 data-t="gL">What the wrong ones taught me</h3>
+        <div>
+          <p data-t="gL1">The last one matters most. I had decided that the new test was supported only if the first two and the last one all came true. By my own rule, it wasn’t.</p>
+          <p data-t="gL2">I think my rule had a flaw: it assumed that the two groups trade equally well. The accounts that sell most often at a gain also ended in profit more often, so a good test should tell them apart. But I found this explanation after seeing the result, so it still has to be tested on new data.</p>
+          <p data-t="gL3">The 2.0% proves nothing by itself, because luck alone could bring up to 5% of the shadows to $20. The stronger sign is that 38 in 100 did it again.</p>
+          <p class="lesson__note" data-t="gL4">I had already seen the first two patterns in older data. The predictions were saved on my computer before the run, so for the order you have to trust me.</p>
+        </div>
+      </div>
+      <p class="links"><a href="https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication/blob/main/iterate/PREREGISTRATION_SHADOW.md" data-t="lPre">Read the predictions as I wrote them</a><a href="https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication/tree/main/iterate" data-t="lCode">See the rules, the code and what failed</a><a href="../" data-home data-t="lHome">See all four phases</a></p>
     </div>
   </section>
 </main>
@@ -125,6 +173,6 @@
   </div>
 </footer>
 <script src="../js/vendor/lenis.min.js"></script>
-<script type="module" src="app.js?v=20261222d"></script>
+<script type="module" src="app.js?v=20261222e"></script>
 </body>
 </html>

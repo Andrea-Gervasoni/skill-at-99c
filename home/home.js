@@ -1,5 +1,5 @@
-import { createTable } from './table.js?v=20261222d';
-import { smooth } from '../shadow/stage.js?v=20261222d';
+import { createTable } from './table.js?v=20261222e';
+import { smooth } from '../shadow/stage.js?v=20261222e';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(hover: none) and (pointer: coarse)').matches;

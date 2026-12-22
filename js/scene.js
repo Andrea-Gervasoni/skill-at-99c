@@ -5,7 +5,7 @@
 // so scrolling back rewinds it exactly.
 
 import * as THREE from './vendor/three.module.min.js';
-import { heroSim, B } from './sim.js?v=20261222d';
+import { heroSim, B } from './sim.js?v=20261222e';
 
 export const BILL_W = 1;
 export const BILL_L = 6.14 / 2.61;

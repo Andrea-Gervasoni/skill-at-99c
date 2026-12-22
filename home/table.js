@@ -1,7 +1,7 @@
 // One dark table, four pools of light, one object per phase: a coin on its edge, a bundle of a hundred
 // notes, one note with its shadow, and a place where only the shadow is there. The scroll moves the camera.
 import * as THREE from '../js/vendor/three.module.min.js';
-import { coinKit, studio, makeRenderer, smooth, standingNote } from '../shadow/stage.js?v=20261222d';
+import { coinKit, studio, makeRenderer, smooth, standingNote } from '../shadow/stage.js?v=20261222e';
 
 const mix = (a, b, t) => a + (b - a) * t, INK = 0x030303, L = 3.5, Hn = L * 446 / 1024;
 const A = new URL('../assets/', import.meta.url).href;

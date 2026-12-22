@@ -80,7 +80,7 @@ h2 { font-size: var(--t-xl); line-height: 1.04; }
 .tip--ink { background: var(--text); color: var(--ivory); }
 
 /* ---------- the trick, on paper ---------- */
-.trick, .dollar, .again { background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 160px 160px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 160px 160px, url("../assets/paper-grain.png") 0 0 / 256px 256px, var(--paper); position: relative; }
+.trick, .dollar, .again, .before { background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 160px 160px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 160px 160px, url("../assets/paper-grain.png") 0 0 / 256px 256px, var(--paper); position: relative; }
 .trick { height: 480vh; height: 480svh; }
 .trick__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); align-items: center; padding-left: max(var(--gutter), calc((100vw - 1240px) / 2 + var(--gutter))); }
 .trick__scene { position: relative; height: 100%; }
@@ -89,7 +89,7 @@ h2 { font-size: var(--t-xl); line-height: 1.04; }
 .lab { position: absolute; left: 0; top: 0; font-size: 25px; line-height: 1.2; white-space: nowrap; opacity: 0; } .lab--up { color: var(--green); } .lab--down { color: #9A4320; }
 
 .dollar { padding: clamp(80px, 12vh, 150px) 0 clamp(90px, 14vh, 170px); }
-.chart__cap { margin-top: 54px; font-size: var(--t-m); }
+.chart__cap { margin-top: 54px; font-size: var(--t-m); min-height: 1lh; } @media (max-width: 760px) { .chart__cap { min-height: 3lh; } }
 .chart { position: relative; margin-top: 10px; } .chart canvas { width: 100%; }
 
 /* ---------- the real accounts ---------- */
@@ -104,6 +104,24 @@ h2 { font-size: var(--t-xl); line-height: 1.04; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; max-width: 980px; margin-top: 54px; }
 .pair canvas { width: 100%; aspect-ratio: 1; }
 .pair figcaption { margin-top: 20px; } .pair b { display: block; font-weight: 300; font-size: var(--t-xl); line-height: 1; letter-spacing: -.02em; margin-bottom: 10px; font-variant-numeric: lining-nums; }
+.before { overflow-x: clip; padding: 0 0 clamp(80px, 12vh, 140px); }
+.guesses { list-style: none; margin: 54px 0 0; padding: 0; border-top: 1px solid rgb(15 15 14 / .22); }
+.guess { --d: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) 5.6em; gap: 0 56px; align-items: center; padding: 20px 0 18px; border-bottom: 1px solid rgb(15 15 14 / .22); }
+.guess p { line-height: 1.36; max-width: 44ch; }
+.guess strong { font-weight: 400; font-size: var(--t-l); color: var(--green); opacity: clamp(0, calc(var(--d) * 5 - 4), 1); text-align: right; } .guess.is-wrong strong { color: var(--orange); }
+.guess__scale { position: relative; height: 82px; } .guess__scale::before { content: ''; position: absolute; left: 0; right: 0; top: 46px; height: 1px; background: currentColor; opacity: .45; }
+.guess__band { position: absolute; left: var(--a); width: var(--w); top: 38px; height: 17px; background: var(--green); opacity: .24; }
+.guess__dot { position: absolute; inset: 0; transform: translateX(calc(var(--v) * var(--d))); pointer-events: none; }
+.guess__dot::before { content: ''; position: absolute; left: -8px; top: 38px; width: 17px; height: 17px; border-radius: 50%; background: var(--ink); transition: background-color .25s; }
+.is-there .guess__dot::before { background: var(--green); } .is-there.is-wrong .guess__dot::before { background: var(--orange); }
+.guess__dot b { position: absolute; left: 0; top: 4px; transform: translateX(-50%); white-space: nowrap; font-weight: 400; font-size: var(--t-l); line-height: 1.2; font-variant-numeric: lining-nums; opacity: clamp(0, calc(var(--d) * 4 - 3), 1); }
+.guess__scale i { position: absolute; top: 59px; font-style: normal; font-size: 15px; line-height: 1.4; white-space: nowrap; font-variant-numeric: lining-nums; } .guess__zero { left: 0; } .guess__said { left: var(--a); color: var(--green); }
+.lesson { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 24px 56px; margin-top: 72px; } .lesson h3 { font-weight: 300; font-size: var(--t-xl); line-height: 1.08; letter-spacing: -.02em; }
+.lesson p { max-width: 62ch; line-height: 1.45; } .lesson p + p { margin-top: 16px; } .lesson__note { font-size: 15.5px; }
+@media (max-width: 760px) {
+  .guesses { margin-top: 34px; } .guess { grid-template-columns: 1fr; padding: 20px 0 14px; position: relative; } .guess__scale { margin-top: 8px; }
+  .guess strong { position: absolute; right: 0; bottom: 14px; font-size: 16px; line-height: 1.4; } .lesson { grid-template-columns: 1fr; margin-top: 48px; }
+}
 .links { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 76px; font-size: var(--t-l); } .links a { padding-block: 9px; } .links a:hover { color: var(--green); }
 .foot { background: var(--ink); color: var(--ivory-2); padding: 54px 0 64px; font-size: 15px; } .foot p { max-width: 84ch; margin-top: 10px; }
 

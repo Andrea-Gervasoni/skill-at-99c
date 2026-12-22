@@ -1,8 +1,8 @@
-import { judge, makeRng, TARGET } from './model.js?v=20261222d';
-import { createStage, smooth } from './stage.js?v=20261222d';
-import { createTrick, LOSE } from './trick.js?v=20261222d';
-import { flatStage, flatTrick } from './flat.js?v=20261222d';
-import { createReal } from './real.js?v=20261222d';
+import { judge, makeRng, TARGET } from './model.js?v=20261222e';
+import { createStage, smooth } from './stage.js?v=20261222e';
+import { createTrick, LOSE } from './trick.js?v=20261222e';
+import { flatStage, flatTrick } from './flat.js?v=20261222e';
+import { createReal } from './real.js?v=20261222e';
 
 const N = 100, BETS = [50, 100, 200, 400];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], clamp01 = v => Math.min(1, Math.max(0, v));
@@ -20,6 +20,13 @@ const IT = {
   dolH: 'Perché l’ombra è difficile da ingannare', dolP: 'Parte con un dollaro e lo scommette come fa il trader. Per dire “bravo”, quel dollaro deve diventare 20 $. Se i prezzi sono equi, con la fortuna ci arriva al massimo una volta su 20, qualunque regola di vendita inventi.',
   r0: 'Ora i conti veri. Ogni punto è un conto su Polymarket, un sito dove si scommette su eventi reali. Ho messo alla prova gli scambi da ottobre a dicembre 2026.', r1: 'hanno battuto i prezzi: la loro ombra ha trasformato 1 $ in 20 $. Altri 142, in arancione, hanno fatto peggio del caso.', r2: 'non hanno ancora un verdetto. A più della metà di loro non sarebbe bastata nemmeno una serie perfetta per arrivare a 20 $.',
   agH: 'Succede due volte?', agP: 'Un giro precedente, sugli scambi da agosto a ottobre, aveva trovato 310 conti che battevano i prezzi. Se fosse stata solo fortuna, adesso non dovrebbero andare meglio degli altri.', of: 'su 100', agA: 'di quei 310 ci è riuscito di nuovo (119 conti)', agB: 'di tutti gli altri ci è riuscito (1,2%)',
+  gH: 'Cosa avevo previsto, prima di guardare', gP: 'Ho scritto sei previsioni prima di mettere alla prova gli scambi da ottobre a dicembre. Quattro erano giuste, due sbagliate. La fascia verde è quello che avevo previsto, il punto è quello che è successo. I punti sono punti percentuali: dal 15% al 38% sono 23 punti.', gR: 'Giusta', gW: 'Sbagliata',
+  g1: 'Il vecchio test è severo con i conti che vendono spesso in guadagno. Per loro dice “peggio del caso” almeno 5 punti più spesso che per i conti che lo fanno meno.', g1b: '5 o più', g1v: '23,2 punti in più', g2: 'Eppure quegli stessi conti chiudono più spesso in guadagno.', g2b: 'più di 0', g2v: '14,9 punti in più',
+  g3: 'I conti che hanno battuto i prezzi una volta ci riescono di nuovo almeno 5 volte più spesso degli altri.', g3b: '5 o più', g3v: '33 volte', g4: 'Più del 95% dei conti resta senza verdetto.', g4b: 'più del 95%', g4v: '96,9%', g5: 'Tra lo 0,3% e l’1% dei conti batte i prezzi.', g5b: 'da 0,3% a 1%', g5v: '2,0%',
+  g6: 'L’ombra dice “peggio del caso” quasi con la stessa frequenza per i conti che vendono più spesso e meno spesso in guadagno: meno di 2 punti di distanza.', g6b: 'meno di 2', g6v: '5,25 punti',
+  gL: 'Cosa mi hanno insegnato quelle sbagliate', gL1: 'L’ultima è la più importante. Avevo deciso che il nuovo test era confermato solo se le prime due e l’ultima si avveravano tutte. Secondo la mia stessa regola, non lo è.',
+  gL2: 'Credo che la mia regola avesse un difetto: dava per scontato che i due gruppi fossero ugualmente bravi. I conti che vendono più spesso in guadagno hanno anche chiuso più spesso in positivo, quindi un buon test dovrebbe distinguerli. Ma questa spiegazione l’ho trovata dopo aver visto il risultato, quindi va ancora provata su dati nuovi.',
+  gL3: 'Il 2,0% da solo non prova niente, perché la sola fortuna può portare a 20 $ fino al 5% delle ombre. Il segnale più forte è che 38 su 100 ci sono riusciti di nuovo.', gL4: 'I primi due andamenti li avevo già visti in dati più vecchi. Le previsioni erano salvate sul mio computer prima dell’analisi, quindi sull’ordine devi fidarti di me.', lPre: 'Leggi le previsioni come le avevo scritte',
   lCode: 'Guarda le regole, il codice e cosa non ha funzionato', lHome: 'Guarda le quattro fasi',
   foot1: 'I 100 trader sono una simulazione che gira nel tuo browser e non invia niente. I 13.434 conti sono dati pubblici di Polymarket (SII-WANGZJ/Polymarket_data), senza commissioni. Il limite di 1 su 20 è la disuguaglianza di Ville, dimostrata da Jean Ville nel 1939. Ricerca di uno studente, non un consiglio di investimento.', foot2: 'Ricerca e sito di Andrea Gervasoni per TKS Iterate, dicembre 2026.',
   foot3: 'Banconota da 1 $: scansione di pubblico dominio, Wikimedia Commons, un solo lato, a scopo educativo. Non ha corso legale. Moneta di Traiano: foto di Classical Numismatic Group, CC BY-SA 2.5, via Wikimedia Commons, colorata. three.js e Lenis: MIT.',
@@ -27,6 +34,8 @@ const IT = {
 for (const k in IT) IT[k] = IT[k].replace(/(\d) \$/g, '$1\u00a0$$');
 const EN = Object.fromEntries($$('[data-t]').map(e => [e.dataset.t, e.textContent]));
 const kept = () => { try { return localStorage.getItem('lang'); } catch { return null; } };
+const guesses = $$('[data-guess]').map(el => ({ el, scale: el.querySelector('[data-scale]') }));
+for (const { el } of guesses) { el.style.setProperty('--d', reduced ? 1 : 0); el.classList.toggle('is-there', reduced); }
 let lang = (new URLSearchParams(location.search).get('lang') || kept()) === 'it' ? 'it' : 'en';
 const L = (en, it) => (lang === 'it' ? it : en);
 const usd = v => { const n = v >= 100 ? Math.round(v).toLocaleString(L('en-US', 'it-IT')) : v.toFixed(2).replace('.', L('.', ',')); return L('$' + n, n + ' $'); };
@@ -192,6 +201,7 @@ function frame(ms) {
   const ch = $('[data-paths]').getBoundingClientRect();
   if (ch.top < H && ch.bottom > 0 && !reduced) { const d = clamp01((H * .9 - ch.top) / (H * .75)); if (Math.abs(d - drawn) > .002) { drawn = d; paths(); } }
   const re = along(realS); if (re.on) { const p = re.p * 3; real.draw(p); turn(reals, Math.min(2.7, p)); }
+  if (!reduced) for (const { el, scale } of guesses) { const r = scale.getBoundingClientRect(); if (r.top < H * 1.2 && r.bottom > -H * .2) { const d = 1 - smooth(.62, .94, r.top / H); el.style.setProperty('--d', d.toFixed(4)); el.classList.toggle('is-there', d > .97); } }
   const y = 37, dark = [play, realS, $('.foot')].some(e => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom > y; }); nav.classList.toggle('is-dark', dark);
   requestAnimationFrame(frame);
 }

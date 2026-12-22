@@ -3,7 +3,7 @@
 // strap slips off, the notes fan out like a deck and fly up out of the frame, to come down as
 // the 1,000 histories of the next section. Everything after the idle turn follows the scroll.
 import * as THREE from './vendor/three.module.min.js';
-import { sheetGeometry, billMaterial, BILL_W, BILL_L, SHEET } from './scene.js?v=20261222d';
+import { sheetGeometry, billMaterial, BILL_W, BILL_L, SHEET } from './scene.js?v=20261222e';
 
 const clamp01 = v => Math.min(1, Math.max(0, v));
 const mix = (a, b, t) => a + (b - a) * t;
