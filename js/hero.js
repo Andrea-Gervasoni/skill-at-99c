@@ -3,7 +3,7 @@
 // strap slips off, the notes fan out like a deck and fly up out of the frame, to come down as
 // the 1,000 histories of the next section. Everything after the idle turn follows the scroll.
 import * as THREE from './vendor/three.module.min.js';
-import { sheetGeometry, billMaterial, BILL_W, BILL_L, SHEET } from './scene.js';
+import { sheetGeometry, billMaterial, BILL_W, BILL_L, SHEET } from './scene.js?v=20261222b';
 
 const clamp01 = v => Math.min(1, Math.max(0, v));
 const mix = (a, b, t) => a + (b - a) * t;
@@ -73,7 +73,7 @@ export function createHero({ host, billTex, normalTex, phone, reduced, type = nu
   const sg = st.getContext('2d');
   const paintStrap = () => {
     sg.fillStyle = '#EDEBE3'; sg.fillRect(0, 0, 512, 1024);
-    sg.save(); sg.translate(256, 512); sg.rotate(-Math.PI / 2);
+    sg.save(); sg.translate(256, 512); sg.rotate(Math.PI / 2);
     sg.fillStyle = '#141412'; sg.textAlign = 'center'; sg.textBaseline = 'middle';
     sg.font = '400 150px "Geist Mono", monospace'; sg.fillText('$100', 0, -40);
     sg.font = '400 56px "Geist Mono", monospace'; sg.fillText('100 × $1', 0, 90);
@@ -147,7 +147,7 @@ export function createHero({ host, billTex, normalTex, phone, reduced, type = nu
     if (!lines3d.length) return;
     const vh = 2 * TZ * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2), vw = vh * camera.aspect;
     // the first line takes 80% of the width (wrapped to fit on a phone), the second is set smaller
-    const k = Math.min((vw * (portrait ? 0.94 : 0.8)) / lines3d[0].w, (vh * (portrait ? 0.11 : 0.16)) / 1);
+    const k = Math.min((vw * (portrait ? 0.88 : 0.8)) / lines3d[0].w, (vh * (portrait ? 0.11 : 0.16)) / 1);
     lines3d[0].mesh.scale.setScalar(k);
     lines3d[1].mesh.scale.setScalar(k * 0.5);
     lines3d[0].mesh.position.y = vh * (portrait ? 0.33 : 0.31);
@@ -242,12 +242,14 @@ export function createHero({ host, billTex, normalTex, phone, reduced, type = nu
   const P = (x, y, z) => { pr.set(x, y, z).applyMatrix4(rig.matrixWorld).project(camera); return [(pr.x * 0.5 + 0.5) * W, (-pr.y * 0.5 + 0.5) * H]; };
   const f = n => n.toFixed(1);
   const ext = (a, b, k) => [a[0] + (a[0] - b[0]) * k, a[1] + (a[1] - b[1]) * k];
+  let labs = '';
   const dimLine = (a, b, off, label, cls = '') => {
-    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l * off, ny = dx / l * off;
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, c = P(0, 0, 0);
+    const away = (-dy * ((a[0] + b[0]) / 2 - c[0]) + dx * ((a[1] + b[1]) / 2 - c[1])) < 0 ? -off : off, nx = -dy / l * away, ny = dx / l * away; // always on the outside of the bundle
     const A = [a[0] + nx, a[1] + ny], B = [b[0] + nx, b[1] + ny], m = [(A[0] + B[0]) / 2 + nx * 0.9, (A[1] + B[1]) / 2 + ny * 0.9];
     return `<line class="d-ext" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(A[0] + nx * 0.3)}" y2="${f(A[1] + ny * 0.3)}"/><line class="d-ext" x1="${f(b[0])}" y1="${f(b[1])}" x2="${f(B[0] + nx * 0.3)}" y2="${f(B[1] + ny * 0.3)}"/>` +
       `<line class="d-dim" x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(B[0])}" y2="${f(B[1])}"/><circle class="d-end" cx="${f(A[0])}" cy="${f(A[1])}" r="2.2"/><circle class="d-end" cx="${f(B[0])}" cy="${f(B[1])}" r="2.2"/>` +
-      `<text class="d-lab ${cls}" x="${f(Math.min(W - 44, Math.max(44, m[0])))}" y="${f(m[1] + 4)}" text-anchor="middle">${label}</text>`;
+      ((labs += `<text class="d-lab ${cls}" x="${f(Math.min(W - 44, Math.max(44, m[0])))}" y="${f(m[1] + 4)}" text-anchor="middle">${label}</text>`), '');
   };
   const hx = BILL_L / 2, hz = BILL_W / 2;
   function draw(o) {
@@ -256,9 +258,9 @@ export function createHero({ host, billTex, normalTex, phone, reduced, type = nu
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const top = N * LAYER;
     // the footprint and the top face, in the bundle's own frame
-    const b0 = P(-hx, 0, hz), b1 = P(hx, 0, hz), b2 = P(hx, 0, -hz);
+    const b0 = P(-hx, 0, hz), b1 = P(hx, 0, hz);
     const t0 = P(-hx, top, hz), t1 = P(hx, top, hz), t2 = P(hx, top, -hz), t3 = P(-hx, top, -hz);
-    let out = '';
+    let out = ''; labs = '';
     // the turntable: a dashed ring on the floor, and a smaller one inside
     for (const [r, cls] of [[hx * 1.32, 'd-ring'], [hx * 0.62, 'd-ring d-ring--in']]) {
       let d = '';
@@ -269,13 +271,12 @@ export function createHero({ host, billTex, normalTex, phone, reduced, type = nu
     [[t0, t1], [t1, t2], [t2, t3], [t3, t0]].forEach(([a, b]) => { const A = ext(a, b, 0.35), B = ext(b, a, 0.35); out += `<line class="d-con" x1="${f(A[0])}" y1="${f(A[1])}" x2="${f(B[0])}" y2="${f(B[1])}"/>`; });
     // dimensions: length along the front, depth along the side, height of the stack
     out += dimLine(b0, b1, 26, '6.14 in');
-    out += dimLine(b1, b2, 26, '2.61 in');
     out += dimLine(t0, b0, 26, '100 notes', 'd-lab--green');
     // handles at the corners and the midpoints of the top face
     const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
     [t0, t1, t2, t3].forEach(p => { out += `<rect class="d-h" x="${f(p[0] - 4)}" y="${f(p[1] - 4)}" width="8" height="8"/>`; });
     [mid(t0, t1), mid(t1, t2), mid(t2, t3), mid(t3, t0)].forEach(p => { out += `<circle class="d-m" cx="${f(p[0])}" cy="${f(p[1])}" r="3"/>`; });
-    svg.innerHTML = out;
+    svg.innerHTML = out + labs; // the words last, so nothing is drawn over them
   }
   return { frame, resize, draw, startType(t) { typeIn = t; } };
 }

@@ -163,9 +163,19 @@ body:not(.is-loading) .loader > * { visibility: hidden; transition: visibility 0
 .nav__list a.is-on .nav__p b { background: var(--green); opacity: 1; }
 .nav__meta { font-size: var(--t-xs); opacity: .55; padding: 10px 12px 0; margin: 6px 0 0; border-top: 1px solid rgba(127, 125, 120, .25); }
 
+/* the four phases of the project: their own capsule on wide screens, a row in the index on small ones */
+.nav__all { display: grid; place-items: center; height: 46px; padding-right: 10px; color: inherit; }
+.phases a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; height: 44px; padding: 0 12px; text-decoration: none; color: inherit; opacity: .72; font-size: var(--t-ui); }
+.phases b { font-weight: 400; font-variant-numeric: lining-nums; } .phases a:hover, .phases a[aria-current] { opacity: 1; } .phases a[aria-current] b { text-decoration: underline; text-underline-offset: 6px; }
+.phases--top { position: fixed; z-index: 29; top: 14px; right: var(--gutter); height: 46px; padding: 1px 8px; border-radius: 999px; display: inline-flex; color: var(--ink); }
+.nav.is-dark + .phases--top { color: #F2F0EA; background: rgba(40, 39, 36, .62); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .22), inset -1px -1px 0 rgba(0, 0, 0, .3); } .nav.is-dark + .phases--top::before, .nav.is-dark + .phases--top::after { opacity: .4; }
+.is-loading .phases--top { opacity: 0; }
+.phases--in { display: none; margin: 0 0 6px; padding: 0 2px 6px; border-bottom: 1px solid rgba(127, 125, 120, .25); } .phases--in a { padding: 0 9px; }
+@media (max-width: 1000px) { .phases--top { display: none; } .phases--in { display: flex; justify-content: space-between; } }
+
 /* ---------- first view: a bundle of notes on black, shot like a product ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.hero { position: relative; z-index: 2; height: 260svh; background: var(--ink); color: var(--paper); }
+.hero { position: relative; z-index: 2; height: 200svh; background: var(--ink); color: var(--paper); }
 .hero__stick { position: sticky; top: 0; height: 100svh; overflow: clip;
   /* a studio: light falling from above onto the floor where the bundle stands */
   background:

@@ -7,7 +7,7 @@ export const TINT = { none: 0xe4e1d8, up: 0x8fe8a4, down: 0xffa074, wait: 0x7774
 const clamp01 = v => Math.min(1, Math.max(0, v)), mix = (a, b, t) => a + (b - a) * t;
 export const smooth = (a, b, x) => { const k = clamp01((x - a) / (b - a)); return k * k * (3 - 2 * k); };
 const hash = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
-const A = '../assets/';
+const A = new URL('../assets/', import.meta.url).href;
 
 // ---------- shared by both 3D scenes: the photographed coin of the main page ----------
 export function coinKit(renderer, N, T = 0.09, R = 0.26, bump = 2, metal = .5) {
@@ -36,6 +36,17 @@ export function makeRenderer(canvas, phone, alpha) {
   return r;
 }
 
+// a $1 note standing on its long edge, bent the way a real one has to be to stand
+export function standingNote(phone) {
+  const L = 3.5, Hn = L * 446 / 1024, seg = 60, note = new THREE.Group();
+  const bend = z => { const g = new THREE.PlaneGeometry(L, Hn, seg, 12), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getX(i) / (L / 2), v = p.getY(i) / Hn; p.setXYZ(i, Math.sin(u * 1.02) * L / 2 / 1.08, p.getY(i) + Hn / 2, z - .62 * Math.cos(u * 1.25) + .05 * Math.sin(u * 5 + v * 2) * (v + .5)); } g.computeVertexNormals(); return g; };
+  const bill = new THREE.TextureLoader().load(A + (phone ? 'bill-front-1024.webp' : 'bill-front-2048.webp')); bill.colorSpace = THREE.SRGBColorSpace; bill.anisotropy = 8;
+  const nrm = new THREE.TextureLoader().load(A + 'bill-normal-1024.webp');
+  const front = new THREE.Mesh(bend(0), new THREE.MeshStandardMaterial({ map: bill, normalMap: nrm, normalScale: new THREE.Vector2(.5, .5), roughness: .8, side: THREE.FrontSide }));
+  const back = new THREE.Mesh(bend(-.012), new THREE.MeshStandardMaterial({ color: 0xcfc8b4, roughness: .9, side: THREE.BackSide }));
+  front.castShadow = back.castShadow = true; front.material.shadowSide = THREE.DoubleSide; note.add(front, back); note.rotation.y = -.2; return note;
+}
+
 export function createStage({ canvas, phone, reduced, room }) {
   const renderer = makeRenderer(canvas, phone, false), scene = new THREE.Scene(), INK = 0x0f0f0e;
   scene.background = new THREE.Color(INK); scene.fog = new THREE.Fog(INK, 16, 40);
@@ -45,14 +56,7 @@ export function createStage({ canvas, phone, reduced, room }) {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.MeshStandardMaterial({ color: 0x3c3b38, roughness: .95, metalness: 0, envMapIntensity: 0 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
 
-  // ---------- the note: it stands on its long edge, bent the way a real one has to be to stand ----------
-  const L = 3.5, Hn = L * 446 / 1024, seg = 60, note = new THREE.Group();
-  const bend = z => { const g = new THREE.PlaneGeometry(L, Hn, seg, 12), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = p.getX(i) / (L / 2), v = p.getY(i) / Hn; p.setXYZ(i, Math.sin(u * 1.02) * L / 2 / 1.08, p.getY(i) + Hn / 2, z - .62 * Math.cos(u * 1.25) + .05 * Math.sin(u * 5 + v * 2) * (v + .5)); } g.computeVertexNormals(); return g; };
-  const bill = new THREE.TextureLoader().load(A + (phone ? 'bill-front-1024.webp' : 'bill-front-2048.webp')); bill.colorSpace = THREE.SRGBColorSpace; bill.anisotropy = 8;
-  const nrm = new THREE.TextureLoader().load(A + 'bill-normal-1024.webp');
-  const front = new THREE.Mesh(bend(0), new THREE.MeshStandardMaterial({ map: bill, normalMap: nrm, normalScale: new THREE.Vector2(.5, .5), roughness: .8, side: THREE.FrontSide }));
-  const back = new THREE.Mesh(bend(-.012), new THREE.MeshStandardMaterial({ color: 0xcfc8b4, roughness: .9, side: THREE.BackSide }));
-  front.castShadow = back.castShadow = true; front.material.shadowSide = THREE.DoubleSide; note.add(front, back); note.rotation.y = -.2; scene.add(note);
+  scene.add(standingNote(phone));
 
   const spot = (c, i, ang, pen) => { const s = new THREE.SpotLight(c, i, 0, ang, pen, 0); s.castShadow = true; s.shadow.mapSize.set(phone ? 1024 : 2048, phone ? 1024 : 2048); s.shadow.bias = -.0006; s.shadow.normalBias = .02; s.shadow.radius = 5; scene.add(s, s.target); return s; };
   const lamp = spot(0xfff0d8, 7, .42, .9); lamp.target.position.set(.4, .2, -.6);

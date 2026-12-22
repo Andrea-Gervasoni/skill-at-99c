@@ -4,8 +4,15 @@ Pay 99¢ for a contract that pays $1. If you win you make a cent, if you lose yo
 
 I'm a high-school student in Italy and this is my TKS project. It started simple. A 2026 paper (Gómez-Cram, Guo, Jensen and Kung) says a sign-randomization test can tell skilled Polymarket traders from lucky ones, and I wanted to see if I could get the same numbers. I couldn't. Mine came out almost backwards, and most of the project turned into finding out why.
 
-- Live site: https://andrea-gervasoni.github.io/skill-at-99c/
-- **New: [Try to fool the shadow](https://andrea-gervasoni.github.io/skill-at-99c/shadow/)**, a page where you invent a selling rule and see which skill test it fools
+The [first page](https://andrea-gervasoni.github.io/skill-at-99c/) follows the question through four phases:
+
+1. Learn: two articles on skill and luck in trading
+2. Build: [Skill at 99¢](https://andrea-gervasoni.github.io/skill-at-99c/build/), the test I rebuilt and why it fails (this is the site this repository started with)
+3. Iterate: [Try to fool the shadow](https://andrea-gervasoni.github.io/skill-at-99c/shadow/), where you invent a selling rule and see which skill test it fools
+4. Create: Fluke, a separate project, in progress
+
+Before uploading a change, run `python tools/stamp.py <version>` so that browsers never mix old and new files.
+
 - Article: [on Medium](https://medium.com/@gervandre09/i-rebuilt-a-skill-test-on-1-8-million-polymarket-trades-it-called-a-7-cent-profit-skill-1e2cf6bf2562)
 - The research code, with the test, the data pipeline and the test suite: [polymarket-skill-test-replication](https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication)
 

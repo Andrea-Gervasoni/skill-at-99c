@@ -4,7 +4,7 @@
 // flips its sign. Each card names a scene; switching scene
 // sends every piece to its new place along a short arc, so the cards read as one object.
 import * as THREE from './vendor/three.module.min.js';
-import { t } from './i18n.js';
+import { t } from './i18n.js?v=20261222b';
 
 // tints over the silver photo: green patina for skilled/YES, bright silver for anti-skilled/NO, dark for the loss
 const GREEN = 0x6f9f78, INK = 0x4a4a48, GREY = 0xf2f2f2, GREEN_SOFT = 0xb9d0bc, GREY_SOFT = 0xfafafa;
@@ -61,7 +61,7 @@ export function createDeck3D({ canvas, labsEl, box, phone, reduced }) {
     tx.anisotropy = 8; tx.center.set(0.5, 0.5); tx.rotation = rot; // the caps' UVs run a quarter turn from the screen
     return tx;
   };
-  const side = (name, rot) => new THREE.MeshStandardMaterial({ map: tex(`assets/coin-${name}.webp`, rot, true), bumpMap: tex(`assets/coin-${name}-bump.webp`, rot), bumpScale: 2, metalness: 0.55, roughness: 0.42 });
+  const side = (name, rot) => new THREE.MeshStandardMaterial({ map: tex(new URL(`../assets/coin-${name}.webp`, import.meta.url).href, rot, true), bumpMap: tex(new URL(`../assets/coin-${name}-bump.webp`, import.meta.url).href, rot), bumpScale: 2, metalness: 0.55, roughness: 0.42 });
   const heads = side('obverse', Math.PI / 2), tails = side('reverse', -Math.PI / 2);
   const reeds = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 8; const g = c.getContext('2d'); for (let i = 0; i < 512; i += 6) { g.fillStyle = '#fff'; g.fillRect(i, 0, 3, 8); g.fillStyle = '#000'; g.fillRect(i + 3, 0, 3, 8); } const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; return t; })();
   const edgeMat = new THREE.MeshStandardMaterial({ color: 0xbcbcbc, metalness: 0.9, roughness: 0.4, bumpMap: reeds, bumpScale: 1.5 });

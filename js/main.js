@@ -1,14 +1,14 @@
 // Page director: loader, Lenis + ScrollTrigger, scroll progress, signature controls.
 import * as THREE from './vendor/three.module.min.js';
-import { createStage } from './scene.js';
-import { B } from './sim.js';
-import { initSections } from './sections.js';
-import { createMenu } from './menu.js';
-import { createHero } from './hero.js';
-import { initBasics } from './basics.js';
-import { initSay } from './say.js';
-import { createDecor } from './decor.js';
-import { lang, t, tr, translatePage, setLang } from './i18n.js';
+import { createStage } from './scene.js?v=20261222b';
+import { B } from './sim.js?v=20261222b';
+import { initSections } from './sections.js?v=20261222b';
+import { createMenu } from './menu.js?v=20261222b';
+import { createHero } from './hero.js?v=20261222b';
+import { initBasics } from './basics.js?v=20261222b';
+import { initSay } from './say.js?v=20261222b';
+import { createDecor } from './decor.js?v=20261222b';
+import { lang, t, tr, translatePage, setLang } from './i18n.js?v=20261222b';
 translatePage();
 { const tg = document.querySelector('[data-lang-toggle]'); tg.textContent = lang === 'it' ? 'EN' : 'IT'; tg.addEventListener('click', () => setLang(lang === 'it' ? 'en' : 'it')); }
 document.querySelectorAll('[data-lang]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); b.addEventListener('click', () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }); });
@@ -46,10 +46,10 @@ const t0Load = performance.now();
 let done = 0;
 const step = p => p.then(r => { done++; target = done / 3; return r; });
 const [billTex, normalTex, , data] = await Promise.all([
-  step(load(phone ? 'assets/bill-front-1024.webp' : 'assets/bill-front-2048.webp')),
-  step(load('assets/bill-normal-1024.webp')),
+  step(load(phone ? new URL('../assets/bill-front-1024.webp', import.meta.url).href : new URL('../assets/bill-front-2048.webp', import.meta.url).href)),
+  step(load(new URL('../assets/bill-normal-1024.webp', import.meta.url).href)),
   step(document.fonts.ready),
-  fetch('data/site_data.json').then(r => r.json())
+  fetch(new URL('../data/site_data.json', import.meta.url).href).then(r => r.json())
 ]);
 
 // ---------- stage ----------
@@ -259,12 +259,12 @@ function updateCrosshair(t, guide) {
 }
 
 // ---------- first view: a bundle of notes on black, and the headline in 3D above it ----------
-const typeData = await fetch('assets/type3d.json').then(r => r.json()).catch(() => null);
+const typeData = await fetch(new URL('../assets/type3d.json', import.meta.url).href).then(r => r.json()).catch(() => null);
 const hero = createHero({ host: $('[data-hero]'), billTex, normalTex, phone, reduced, type: typeData ? typeData.lines[lang] : null });
 let heroState = '', introDone = 0;
 function updateHero(y, t) {
   if (y > layout.heroRun + layout.svh) return; // scrolled past: nothing to draw
-  const h = clamp01(y / Math.max(1, layout.heroRun));
+  const h = clamp01(y / Math.max(1, layout.heroRun + layout.svh)); // the notes are still leaving when the next section comes up: the screen is never empty
   hero.frame(h, t);
   // the drawing is up while the bundle sits on its turntable, and lifts away as the camera comes in
   hero.draw(introDone ? (1 - clamp01((h - 0.03) / 0.14)) * clamp01((now() - introDone) / 0.9) : 0);

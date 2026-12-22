@@ -32,7 +32,7 @@ export function createCoin({ host, phone, reduced, read }) {
   // the coin: the same photographed coin of Trajan as the cards (CNG, CC BY-SA 2.5): heads keeps the sign, tails flips it
   const loader = new THREE.TextureLoader();
   const tex = (url, rot, color) => { const t = loader.load(url); if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.center.set(0.5, 0.5); t.rotation = rot; return t; };
-  const side = (name, rot) => new THREE.MeshStandardMaterial({ map: tex(`assets/coin-${name}.webp`, rot, true), bumpMap: tex(`assets/coin-${name}-bump.webp`, rot), bumpScale: 2.5, metalness: 0.6, roughness: 0.4 });
+  const side = (name, rot) => new THREE.MeshStandardMaterial({ map: tex(new URL(`../assets/coin-${name}.webp`, import.meta.url).href, rot, true), bumpMap: tex(new URL(`../assets/coin-${name}-bump.webp`, import.meta.url).href, rot), bumpScale: 2.5, metalness: 0.6, roughness: 0.4 });
   const reeds = (() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 8; const g = c.getContext('2d'); for (let i = 0; i < 1024; i += 8) { g.fillStyle = '#fff'; g.fillRect(i, 0, 4, 8); g.fillStyle = '#000'; g.fillRect(i + 4, 0, 4, 8); } const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; return t; })();
   const edge = new THREE.MeshStandardMaterial({ color: 0xbcbcbc, metalness: 0.9, roughness: 0.4, bumpMap: reeds, bumpScale: 2 });
   const R = 1.25, T = 0.16;

@@ -416,7 +416,7 @@ export function translatePage(root = document) {
     if (hint) { el.append(' '); el.appendChild(hint); } // the hint keeps its own line, set in code
   });
   const dek = root.querySelector('[data-shadow-dek]');
-  if (dek) dek.innerHTML = 'L’ho costruito a dicembre, e aveva un buco anche lui. Il test che l’ha sostituito dà a ogni trader un’ombra da un dollaro.<br><a class="pill pill--go" href="shadow/?lang=it">Prova a ingannare l’ombra</a>';
+  if (dek) dek.innerHTML = 'L’ho costruito a dicembre, e aveva un buco anche lui. Il test che l’ha sostituito dà a ogni trader un’ombra da un dollaro.<br><a class="pill pill--go" href="../shadow/?lang=it">Prova a ingannare l’ombra</a>';
 }
 
 // the switch: remembered, and the page is rebuilt in the other language

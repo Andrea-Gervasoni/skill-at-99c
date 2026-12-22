@@ -1,8 +1,8 @@
-import { judge, makeRng, TARGET } from './model.js';
-import { createStage, smooth } from './stage.js';
-import { createTrick, LOSE } from './trick.js';
-import { flatStage, flatTrick } from './flat.js';
-import { createReal } from './real.js';
+import { judge, makeRng, TARGET } from './model.js?v=20261222b';
+import { createStage, smooth } from './stage.js?v=20261222b';
+import { createTrick, LOSE } from './trick.js?v=20261222b';
+import { flatStage, flatTrick } from './flat.js?v=20261222b';
+import { createReal } from './real.js?v=20261222b';
 
 const N = 100, BETS = [50, 100, 200, 400];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], clamp01 = v => Math.min(1, Math.max(0, v));
@@ -10,7 +10,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = 
 
 // ---------- language ----------
 const IT = {
-  back: 'Skill at 99¢', title: 'Prova a ingannare l’ombra.', dek: 'L’ombra è un test. Separa i trader bravi da quelli fortunati. Riesci a farla sbagliare?', start: 'Prova',
+  title: 'Prova a ingannare l’ombra.', dek: 'L’ombra è un test. Separa i trader bravi da quelli fortunati. Riesci a farla sbagliare?', start: 'Prova',
   gameH: '100 trader che non sanno niente.', gameB: 'Una scommessa costa la sua probabilità di vincere: 40 centesimi per il 40%. Paga 1 $ o niente, e si può vendere prima della fine.', coinN: 'Il vecchio test', coinD: 'vede solo quelle tenute fino alla fine', shadN: 'L’ombra', shadD: 'copia ogni scommessa e ogni vendita',
   q: 'Quando vendono?', pHold: 'Mai prima', pStop: 'Se perdono', pTake: 'Se vincono', good: 'Rendili bravi', own: 'Crea la tua regola', again: 'Estrai altri 100 trader',
   lLoss: 'Vendi quando il prezzo è sceso del', lGain: 'Vendi quando è a questo punto della strada verso 1 $', lBets: 'Scommesse per trader',
@@ -20,7 +20,7 @@ const IT = {
   dolH: 'Perché l’ombra è difficile da ingannare', dolP: 'Parte con un dollaro e lo scommette come fa il trader. Per dire “bravo”, quel dollaro deve diventare 20 $. Se i prezzi sono equi, con la fortuna ci arriva al massimo una volta su 20, qualunque regola di vendita inventi.',
   r0: 'Ora i conti veri. Ogni punto è un conto su Polymarket, un sito dove si scommette su eventi reali. Ho messo alla prova gli scambi da ottobre a dicembre 2026.', r1: 'hanno battuto i prezzi: la loro ombra ha trasformato 1 $ in 20 $. Altri 142, in arancione, hanno fatto peggio del caso.', r2: 'non hanno ancora un verdetto. A più della metà di loro non sarebbe bastata nemmeno una serie perfetta per arrivare a 20 $.',
   agH: 'Succede due volte?', agP: 'Un giro precedente, sugli scambi da agosto a ottobre, aveva trovato 310 conti che battevano i prezzi. Se fosse stata solo fortuna, adesso non dovrebbero andare meglio degli altri.', of: 'su 100', agA: 'di quei 310 ci è riuscito di nuovo (119 conti)', agB: 'di tutti gli altri ci è riuscito (1,2%)',
-  lCode: 'Guarda le regole, il codice e cosa non ha funzionato', lHome: 'Guarda com’è nato il progetto',
+  lCode: 'Guarda le regole, il codice e cosa non ha funzionato', lHome: 'Guarda le quattro fasi',
   foot1: 'I 100 trader sono una simulazione che gira nel tuo browser e non invia niente. I 13.434 conti sono dati pubblici di Polymarket (SII-WANGZJ/Polymarket_data), senza commissioni. Il limite di 1 su 20 è la disuguaglianza di Ville, dimostrata da Jean Ville nel 1939. Ricerca di uno studente, non un consiglio di investimento.', foot2: 'Ricerca e sito di Andrea Gervasoni per TKS Iterate, dicembre 2026.',
   foot3: 'Banconota da 1 $: scansione di pubblico dominio, Wikimedia Commons, un solo lato, a scopo educativo. Non ha corso legale. Moneta di Traiano: foto di Classical Numismatic Group, CC BY-SA 2.5, via Wikimedia Commons, colorata. three.js e Lenis: MIT.',
 };
@@ -170,12 +170,12 @@ if (!reduced && window.Lenis) lenis = new window.Lenis({ lerp: phone ? .1 : .085
 function frame(ms) {
   lenis?.raf(ms); const t = ms / 1000, H = innerHeight, pl = along(play);
   if (pl.on) {
-    const u = -pl.top / H, inG = smooth(.72, .98, u);
-    hero.style.transform = `translateY(${-Math.max(0, u) * H * .95}px)`; hero.style.opacity = 1 - smooth(.3, .62, u); hero.inert = u > .5;
+    const u = -pl.top / H, inG = smooth(.58, .84, u);
+    hero.style.transform = `translateY(${-Math.max(0, u) * H * .95}px)`; hero.style.opacity = 1 - smooth(.1, .4, u); hero.inert = u > .5;
     game.style.opacity = inG; game.inert = inG < .5;
     if (stage) {
       stage.u = u; stage.frame(t); game.classList.toggle('is-tall', stage.tall); if (t > .1) light();
-      boards.forEach((b, k) => { const [x, y, w] = stage.anchor(k), wide = Math.max(w || 0, Math.min(400, innerWidth * .3)); b.style.width = w ? wide.toFixed(0) + 'px' : ''; place(b, w ? x - (wide - w) / 2 : x, w ? y - b.offsetHeight : y); });
+      boards.forEach((b, k) => { const [x, y, w] = stage.anchor(k), wide = Math.max(w || 0, Math.min(400, innerWidth * .3)); b.style.width = w ? wide.toFixed(0) + 'px' : ''; place(b, w ? x - (wide - w) / 2 : x, w ? y - b.offsetHeight : y, smooth(.86, .99, u)); });
     }
   }
   if (!started && -pl.top / H > .86) start();
