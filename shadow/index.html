@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Try to fool the shadow</title>
+<meta name="description" content="Invent a selling rule for 200 traders who know nothing and see which skill test it fools: a price-weighted coin or a one-dollar shadow.">
+<meta name="theme-color" content="#E2E0DA">
+<meta property="og:title" content="Try to fool the shadow">
+<meta property="og:description" content="200 traders who know nothing. You pick when they sell. Two skill tests judge them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andrea-gervasoni.github.io/skill-at-99c/shadow/">
+<meta property="og:image" content="https://andrea-gervasoni.github.io/skill-at-99c/shadow/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shadow.css">
+</head>
+<body>
+<header class="top">
+  <a href="../" data-t="back">Skill at 99¢</a>
+  <button type="button" data-lang-toggle>Italiano</button>
+</header>
+<main>
+  <section class="intro">
+    <h1 data-t="title">Try to fool the shadow</h1>
+    <p class="dek" data-t="dek">200 invented traders buy contracts at fair prices and know nothing. You decide when they sell. Two skill tests judge them, and an honest one should almost never say “skilled”.</p>
+  </section>
+
+  <section class="rule" aria-labelledby="rule-h">
+    <h2 id="rule-h" data-t="ruleH">Your selling rule</h2>
+    <div class="presets" role="group" data-presets>
+      <button type="button" data-p="hold" data-t="pHold">Never sell early</button>
+      <button type="button" data-p="stop" data-t="pStop">Sell the losers</button>
+      <button type="button" data-p="take" data-t="pTake">Sell the winners</button>
+      <button type="button" data-p="edge" data-t="pEdge">Give them real skill</button>
+    </div>
+    <div class="sliders">
+      <label><span data-t="lLoss">Sell when the price has fallen by</span><output data-o="loss"></output><input type="range" min="0" max="9" step="1" data-s="loss"></label>
+      <label><span data-t="lGain">Sell when it has covered this much of the way to $1</span><output data-o="gain"></output><input type="range" min="0" max="9" step="1" data-s="gain"></label>
+      <label><span data-t="lBets">Bets per trader</span><output data-o="bets"></output><input type="range" min="0" max="3" step="1" data-s="bets"></label>
+      <label><span data-t="lEdge">Real skill: extra chance of winning each bet</span><output data-o="edge"></output><input type="range" min="0" max="15" step="1" data-s="edge"></label>
+    </div>
+  </section>
+
+  <section class="verdict" aria-labelledby="ver-h">
+    <h2 id="ver-h" class="sr" data-t="verH">The two verdicts</h2>
+    <p class="say" data-say aria-live="polite"></p>
+    <div class="panels">
+      <figure>
+        <figcaption><b data-t="coinN">Weighted coin</b><span data-t="coinD">looks only at bets held to the end</span></figcaption>
+        <canvas data-dots="coin" role="img"></canvas>
+        <p class="count" data-count="coin"></p>
+      </figure>
+      <figure>
+        <figcaption><b data-t="shadN">One-dollar shadow</b><span data-t="shadD">copies every bet and every sale</span></figcaption>
+        <canvas data-dots="shadow" role="img"></canvas>
+        <p class="count" data-count="shadow"></p>
+      </figure>
+    </div>
+    <ul class="key">
+      <li><i class="k k--up"></i><span data-t="kUp">called skilled</span></li>
+      <li><i class="k k--down"></i><span data-t="kDown">called worse than luck</span></li>
+      <li><i class="k k--no"></i><span data-t="kNo">no verdict</span></li>
+      <li class="again"><button type="button" data-again data-t="again">Draw 200 new traders</button></li>
+    </ul>
+  </section>
+
+  <section class="paths" aria-labelledby="pa-h">
+    <h2 id="pa-h" data-t="pathH">What happened to each dollar</h2>
+    <p data-t="pathD">Each line is the most cash a shadow has had so far, starting from $1. If it gets to $20, the test says “skilled”. Point at a trader to follow one line.</p>
+    <div class="chart"><canvas data-paths role="img"></canvas><div class="tip" data-tip hidden></div></div>
+  </section>
+
+  <section class="why" aria-labelledby="why-h">
+    <h2 id="why-h" data-t="whyH">Why it’s hard to fool</h2>
+    <p data-t="why1">The weighted coin compares each trader with 1,000 imaginary twins who win as often as the price says. That works for bets held to the end. If you sell the losers early, only the winners are left to judge.</p>
+    <p data-t="why2">The shadow starts with one dollar, split among five robots. They copy each new bet and each sale at the same price. At fair prices no robot gains on average, whatever the trader does. A 1939 theorem by Jean Ville then says that a dollar like this reaches $20 at most once in 20 tries.</p>
+    <p data-t="why3">So with no real skill, up to 10 traders in 200 can get there on average. A single draw can go a little above or below its own average, and drawing again shows by how much.</p>
+    <p class="links"><a href="https://github.com/Andrea-Gervasoni/polymarket-skill-test-replication/tree/main/iterate" data-t="lCode">Rules, code and results on 13,434 real accounts</a></p>
+  </section>
+</main>
+<footer>
+  <p data-t="foot1">Simulation, not market data. It runs in your browser and sends nothing anywhere. Student research, not investment advice.</p>
+  <p data-t="foot2">Andrea Gervasoni, TKS, December 2026.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
