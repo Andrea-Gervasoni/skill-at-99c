@@ -9,6 +9,11 @@ export const smooth = (a, b, x) => { const k = clamp01((x - a) / (b - a)); retur
 const hash = (i, k) => { const s = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return s - Math.floor(s); };
 const A = new URL('../assets/', import.meta.url).href;
 
+// resolves when every picture of the scenes has arrived (or failed), at once if there are none
+let busy = false; const waiting = [], M = THREE.DefaultLoadingManager;
+M.onStart = () => { busy = true; }; M.onLoad = () => { busy = false; waiting.splice(0).forEach(f => f()); };
+export const ready = () => Promise.allSettled([busy ? new Promise(f => waiting.push(f)) : 0, document.fonts.load('300 90px Newsreader')]);
+
 // ---------- shared by both 3D scenes: the photographed coin of the main page ----------
 export function coinKit(renderer, N, T = 0.09, R = 0.26, bump = 2, metal = .5) {
   const loader = new THREE.TextureLoader();

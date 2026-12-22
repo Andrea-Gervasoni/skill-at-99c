@@ -1,8 +1,8 @@
-import { judge, makeRng, TARGET } from './model.js?v=20261222e';
-import { createStage, smooth } from './stage.js?v=20261222e';
-import { createTrick, LOSE } from './trick.js?v=20261222e';
-import { flatStage, flatTrick } from './flat.js?v=20261222e';
-import { createReal } from './real.js?v=20261222e';
+import { judge, makeRng, TARGET } from './model.js?v=20261222f';
+import { createStage, smooth, ready } from './stage.js?v=20261222f';
+import { createTrick, LOSE } from './trick.js?v=20261222f';
+import { flatStage, flatTrick } from './flat.js?v=20261222f';
+import { createReal } from './real.js?v=20261222f';
 
 const N = 100, BETS = [50, 100, 200, 400];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], clamp01 = v => Math.min(1, Math.max(0, v));
@@ -183,7 +183,7 @@ function frame(ms) {
     hero.style.transform = `translateY(${-Math.max(0, u) * H * .95}px)`; hero.style.opacity = 1 - smooth(.1, .4, u); hero.inert = u > .5;
     game.style.opacity = inG; game.inert = inG < .5;
     if (stage) {
-      stage.u = u; stage.frame(t); game.classList.toggle('is-tall', stage.tall); if (t > .1) light();
+      stage.u = u; stage.frame(t); game.classList.toggle('is-tall', stage.tall);
       boards.forEach((b, k) => { const [x, y, w] = stage.anchor(k), wide = Math.max(w || 0, Math.min(400, innerWidth * .3)); b.style.width = w ? wide.toFixed(0) + 'px' : ''; place(b, w ? x - (wide - w) / 2 : x, w ? y - b.offsetHeight : y, smooth(.86, .99, u)); });
     }
   }
@@ -225,3 +225,6 @@ play.addEventListener('pointermove', point); play.addEventListener('pointerdown'
 $('[data-lang-toggle]').addEventListener('click', () => { lang = lang === 'it' ? 'en' : 'it'; const u = new URL(location); lang === 'it' ? u.searchParams.set('lang', 'it') : u.searchParams.delete('lang'); try { localStorage.setItem('lang', lang); } catch {} history.replaceState(null, '', u); setLang(); controls(); count(); words(started && people.every(Boolean)); paths(); stage.layout(); });
 new ResizeObserver(() => { paths(); hundred(); }).observe($('main')); document.fonts?.ready.then(() => { paths(); stage.layout(); });
 setLang(); controls(); words(false); hundred(); requestAnimationFrame(frame);
+// the first frames are drawn behind the loading screen, then the lamps go on
+const reveal = () => { light(); window.loading?.done(); };
+ready().then(() => { stage.layout(); paths(); requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(reveal))); });

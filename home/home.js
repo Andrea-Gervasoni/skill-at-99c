@@ -1,5 +1,5 @@
-import { createTable } from './table.js?v=20261222e';
-import { smooth } from '../shadow/stage.js?v=20261222e';
+import { createTable } from './table.js?v=20261222f';
+import { smooth, ready } from '../shadow/stage.js?v=20261222f';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -39,7 +39,7 @@ function fitTitles() {
 // ---------- the table ----------
 // on a phone the objects take the space the words leave free: under the title, or above each chapter
 const room = i => i ? innerHeight - $$('[data-ch]')[i - 1].offsetHeight - 26 : $('[data-hero]').offsetHeight;
-let table = null; try { document.documentElement.classList.add('is-live'); document.documentElement.classList.toggle('is-tall', innerWidth / innerHeight < .9); table = createTable({ canvas: $('[data-table]'), phone, reduced, room }); document.fonts.ready.then(() => { table.layout(); fitTitles(); }); } catch { document.documentElement.classList.remove('is-live', 'is-tall'); /* the page stays a plain list of four phases */ }
+let table = null; try { if (window.loading?.late) throw 0; /* the plain page is already on screen: leave it as it is */ document.documentElement.classList.add('is-live'); document.documentElement.classList.toggle('is-tall', innerWidth / innerHeight < .9); table = createTable({ canvas: $('[data-table]'), phone, reduced, room }); document.fonts.ready.then(() => { table.layout(); fitTitles(); }); } catch { document.documentElement.classList.remove('is-live', 'is-tall'); /* the page stays a plain list of four phases */ }
 const story = $('[data-story]'), names = $$('[data-name]'), chapters = $$('[data-ch]'), dots = $$('[data-go]'), hero = $('[data-hero]'), stage = $('.stage'), hint = $('[data-hint]');
 const STEP = 1.15; // screens of scroll for each phase
 let lenis = null, sizeKey = '';
@@ -98,7 +98,6 @@ function frame(ms) {
     chapters.forEach((c, i) => { const q = u - (i + 1), a = smooth(-.34, -.08, q), b = i === 3 ? 1 : 1 - smooth(.1, .32, q); show(c, a * b, (1 - a) * 34 - (1 - b) * 34); });
   }
   const now = Math.round(u); dots.forEach(d => { const on = +d.dataset.go === now; if (d.classList.contains('is-on') !== on) { d.classList.toggle('is-on', on); on ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current'); } });
-  if (ms > 300) document.documentElement.classList.add('is-lit');
   requestAnimationFrame(frame);
 }
 for (const a of $$('[data-go],[data-name]')) a.addEventListener('click', e => { e.preventDefault(); go(+(a.dataset.go ?? a.dataset.name)); });
@@ -113,6 +112,9 @@ if (table) {
 }
 $('[data-lang-toggle]').addEventListener('click', () => { lang = lang === 'it' ? 'en' : 'it'; try { localStorage.setItem('lang', lang); } catch {} const u = new URL(location); u.searchParams.delete('lang'); history.replaceState(null, '', u); setLang(); });
 setLang(); if (table) requestAnimationFrame(frame);
+// the lamps go on when everything is in place; the first frames are drawn behind the loading screen
+const reveal = () => { idle = performance.now() + 1500; document.documentElement.classList.add('is-lit'); window.loading?.done(); };
+if (table) ready().then(() => { table.layout(); fitTitles(); requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(reveal))); }); else reveal();
 const open = () => { const n = ['', '#learn', '#build', '#iterate', '#create'].indexOf(location.hash); if (n > 0) go(n, true); };
 if ('scrollRestoration' in history && location.hash) history.scrollRestoration = 'manual';
 addEventListener('hashchange', open); requestAnimationFrame(() => requestAnimationFrame(open));

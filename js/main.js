@@ -1,14 +1,14 @@
 // Page director: loader, Lenis + ScrollTrigger, scroll progress, signature controls.
 import * as THREE from './vendor/three.module.min.js';
-import { createStage } from './scene.js?v=20261222e';
-import { B } from './sim.js?v=20261222e';
-import { initSections } from './sections.js?v=20261222e';
-import { createMenu } from './menu.js?v=20261222e';
-import { createHero } from './hero.js?v=20261222e';
-import { initBasics } from './basics.js?v=20261222e';
-import { initSay } from './say.js?v=20261222e';
-import { createDecor } from './decor.js?v=20261222e';
-import { lang, t, tr, translatePage, setLang } from './i18n.js?v=20261222e';
+import { createStage } from './scene.js?v=20261222f';
+import { B } from './sim.js?v=20261222f';
+import { initSections } from './sections.js?v=20261222f';
+import { createMenu } from './menu.js?v=20261222f';
+import { createHero } from './hero.js?v=20261222f';
+import { initBasics } from './basics.js?v=20261222f';
+import { initSay } from './say.js?v=20261222f';
+import { createDecor } from './decor.js?v=20261222f';
+import { lang, t, tr, translatePage, setLang } from './i18n.js?v=20261222f';
 translatePage();
 { const tg = document.querySelector('[data-lang-toggle]'); tg.textContent = lang === 'it' ? 'EN' : 'IT'; tg.addEventListener('click', () => setLang(lang === 'it' ? 'en' : 'it')); }
 document.querySelectorAll('[data-lang]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); b.addEventListener('click', () => { if (b.dataset.lang !== lang) setLang(b.dataset.lang); }); });

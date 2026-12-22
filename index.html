@@ -20,10 +20,33 @@
 // this address used to be the Build site: old links to its sections still work
 if (/^#(basics|signature|method|finding|why|sensitivity|table1|results|verdict|claims|next|close|short)$/.test(location.hash)) location.replace('build/' + location.search + location.hash);
 </script>
+<style>
+html { background: #0f0f0e; } .is-loading { overflow: hidden; }
+.loading { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; background: #0f0f0e; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
+.is-loading .loading { opacity: 1; visibility: visible; transition: none; }
+.loading svg { width: 66px; height: 44px; fill: #EBE7DB; animation: loading-in .3s .15s both; } .loading rect { animation: loading-bar 1.5s infinite both; } .loading .mark__real { fill: #7FD08F; }
+.loading rect:nth-child(2) { animation-delay: .16s; } .loading rect:nth-child(3) { animation-delay: .32s; } .loading rect:nth-child(4) { animation-delay: .48s; } .loading rect:nth-child(5) { animation: none; opacity: .3; } .loading rect:nth-child(6) { animation-delay: .72s; }
+@keyframes loading-in { from { opacity: 0; } } @keyframes loading-bar { 0%, 60%, 100% { opacity: .2; } 22% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .loading svg, .loading rect { animation: none; } }
+</style>
+<script>
+// the page stays behind this screen until its 3D scene can be shown, so nobody sees it half built.
+// if something fails, or 12 seconds go by, the page opens anyway
+(function (d) {
+  var t, l = window.loading = { late: false, done: function () { clearTimeout(t); d.classList.remove('is-loading'); } };
+  d.classList.add('is-loading'); t = setTimeout(function () { l.late = true; l.done(); }, 12000);
+})(document.documentElement);
+</script>
+<link rel="modulepreload" href="js/vendor/three.module.min.js">
+<link rel="modulepreload" href="home/table.js?v=20261222f">
+<link rel="modulepreload" href="shadow/stage.js?v=20261222f">
+<link rel="preload" href="assets/bill-front-2048.webp" as="image" type="image/webp" crossorigin media="(hover: hover), (pointer: fine)">
+<link rel="preload" href="assets/bill-front-1024.webp" as="image" type="image/webp" crossorigin media="(hover: none) and (pointer: coarse)">
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home/home.css?v=20261222e">
+<link rel="stylesheet" href="home/home.css?v=20261222f">
 </head>
 <body>
+<div class="loading" aria-hidden="true"><svg viewBox="0 0 30 20"><rect x="0" y="14" width="3.2" height="6"/><rect x="4.4" y="8" width="3.2" height="12"/><rect x="8.8" y="3" width="3.2" height="17"/><rect x="13.2" y="10" width="3.2" height="10"/><rect x="19.4" y="0" width="1" height="20"/><rect x="24" y="15" width="5" height="5" class="mark__real"/></svg></div>
 <nav class="nav" aria-label="Phases">
   <a class="nav__home" href="./" data-go="0" aria-label="All phases"><svg class="mark" width="26" height="17" viewBox="0 0 30 20" aria-hidden="true"><rect x="0" y="14" width="3.2" height="6"/><rect x="4.4" y="8" width="3.2" height="12"/><rect x="8.8" y="3" width="3.2" height="17"/><rect x="13.2" y="10" width="3.2" height="10"/><rect x="19.4" y="0" width="1" height="20" opacity=".45"/><rect x="24" y="15" width="5" height="5" class="mark__real"/></svg></a>
   <a class="nav__p" href="#learn" data-go="1" aria-label="Phase 1, Learn"><b>1</b><span data-t="p1">Learn</span></a>
@@ -80,6 +103,6 @@ if (/^#(basics|signature|method|finding|why|sensitivity|table1|results|verdict|c
   <p data-t="foot2">$1 note: public domain scan, Wikimedia Commons, one side only, for education. Not legal tender. Coin of Trajan: photo by Classical Numismatic Group, CC BY-SA 2.5, via Wikimedia Commons, turned to greyscale. three.js and Lenis: MIT.</p>
 </footer>
 <script src="js/vendor/lenis.min.js"></script>
-<script type="module" src="home/home.js?v=20261222e"></script>
+<script type="module" src="home/home.js?v=20261222f" onerror="loading.done()"></script>
 </body>
 </html>
