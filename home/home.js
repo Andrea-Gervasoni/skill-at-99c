@@ -1,5 +1,5 @@
-import { createTable } from './table.js?v=20261222c';
-import { smooth } from '../shadow/stage.js?v=20261222c';
+import { createTable } from './table.js?v=20261222d';
+import { smooth } from '../shadow/stage.js?v=20261222d';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(hover: none) and (pointer: coarse)').matches;
@@ -46,23 +46,39 @@ let lenis = null, sizeKey = '';
 if (table && !reduced && window.Lenis) lenis = new window.Lenis({ lerp: phone ? .1 : .085, wheelMultiplier: .9 });
 
 // ---------- choosing: point at an object, reach it with Tab or the arrows, or just watch the light go round ----------
-const mouse = { x: 0, y: 0, on: false }; let key = -1, press = -1, sel = -1, idle = 1200, said = -2, cursor = '';
-function zone(x, y) { // which phase is under this point of the table
+const mouse = { x: 0, y: 0, on: false, at: 0 }; let key = -1, press = -1, sel = -1, idle = 1200, said = -2, cursor = '';
+// with the mouse, a phase answers only when the pointer is on its object or on its name, and rests there a moment;
+// once chosen it keeps a small margin, so it does not flicker at the edge or while the object moves
+const WAIT = 130, LEAVE = 180; let held = -1, asked = -1, since = 0;
+const onName = (i, x, y, pad) => { const r = names[i].getBoundingClientRect(); return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; };
+const touches = (i, pad, named) => table.hit(i, mouse.x, mouse.y, pad) || (named && onName(i, mouse.x, mouse.y, pad));
+function rest(want, ms) {
+  if (want !== asked) { asked = want; since = ms; }
+  if (want !== held && ms - since > (want < 0 ? LEAVE : WAIT)) held = want;
+  return held;
+}
+function pointed(over, n, near) {
+  if (!mouse.on) return -1;
+  if (!over) return near && n && touches(n - 1, held === n - 1 ? 18 : 0, false) ? n - 1 : -1;
+  if (held >= 0 && touches(held, 16, true)) return held;
+  return names.findIndex((_, i) => touches(i, 0, true));
+}
+function zone(x, y) { // for a finger: the nearest phase, with no need to be precise
   const top = hero.offsetHeight * (table.tall ? .96 : .8); if (y < top || y > innerHeight) return -1;
   if (!table.tall) return Math.min(3, Math.floor(x / innerWidth * 4));
   let best = -1, d = 1e9; for (let i = 0; i < 4; i++) { const q = Math.abs(table.anchor(i)[1] - y); if (q < d) { d = q; best = i; } } return best;
 }
 function choose(u, ms) {
   const over = u < .3, n = Math.round(u);
-  sel = over ? (mouse.on ? zone(mouse.x, mouse.y) : -1) : n && Math.abs(u - n) < .25 && mouse.on && mouse.x > innerWidth * .46 && !table.tall ? n - 1 : -1;
+  sel = rest(pointed(over, n, Math.abs(u - n) < .25), ms);
   if (over && sel < 0) sel = key >= 0 ? key : press;
   if (!over) press = -1;
-  if (sel >= 0 || u > .15) idle = ms + 1800;
+  if (sel >= 0 || u > .15) idle = ms + 1800; else if (mouse.on && ms - mouse.at < 100) idle = Math.max(idle, ms + 4000); // while the hand is moving, the light does not wander on its own
   const tour = sel < 0 && !reduced && ms > idle ? Math.floor((ms - idle) / 3000) % 4 : -1;
   table.choose(sel >= 0 ? sel : tour, sel >= 0 ? 1 : .8);
   const s = over && !table.tall ? sel : -1;
   if (s !== said) { said = s; hero.classList.toggle('is-swapped', s >= 0); alts.forEach((a, i) => a.classList.toggle('is-on', i % 4 === s)); }
-  const c = over && sel >= 0 && mouse.on ? 'pointer' : ''; if (c !== cursor) stage.style.cursor = cursor = c;
+  const c = over && asked >= 0 && mouse.on ? 'pointer' : ''; if (c !== cursor) stage.style.cursor = cursor = c;
 }
 
 function go(n, instant) {
@@ -86,13 +102,13 @@ function frame(ms) {
   requestAnimationFrame(frame);
 }
 for (const a of $$('[data-go],[data-name]')) a.addEventListener('click', e => { e.preventDefault(); go(+(a.dataset.go ?? a.dataset.name)); });
-const point = e => { if (e.pointerType !== 'mouse') return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = !e.target.closest?.('.nav,.foot'); table?.light(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1, mouse.on); };
+const point = e => { if (e.pointerType !== 'mouse') return; mouse.x = e.clientX; mouse.y = e.clientY; mouse.at = performance.now(); mouse.on = !e.target.closest?.('.nav,.foot'); table?.light(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1, mouse.on); };
 addEventListener('pointermove', point); document.documentElement.addEventListener('pointerleave', () => { mouse.on = false; table?.light(0, 0, false); });
 if (table) {
   const over = () => scrollY < STEP * innerHeight * .3;
   stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && over()) press = zone(e.clientX, e.clientY); });
   stage.addEventListener('pointercancel', () => { press = -1; });
-  stage.addEventListener('click', e => { if (e.target.closest('a,button') || !over()) return; const i = zone(e.clientX, e.clientY); if (i >= 0) go(i + 1); });
+  stage.addEventListener('click', e => { if (e.target.closest('a,button') || !over()) return; const i = e.pointerType === 'mouse' ? names.findIndex((_, k) => touches(k, k === held ? 16 : 0, true)) : zone(e.clientX, e.clientY); if (i >= 0) go(i + 1); });
   names.forEach((a, i) => { a.addEventListener('focus', () => { if (a.matches(':focus-visible')) key = i; }); a.addEventListener('blur', () => { key = -1; }); a.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); names[(i + d + 4) % 4].focus(); } }); });
 }
 $('[data-lang-toggle]').addEventListener('click', () => { lang = lang === 'it' ? 'en' : 'it'; try { localStorage.setItem('lang', lang); } catch {} const u = new URL(location); u.searchParams.delete('lang'); history.replaceState(null, '', u); setLang(); });

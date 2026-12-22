@@ -3,7 +3,7 @@
 // in three, so 20 bets are sold at 25 cents ($5) and 10 pay $1 ($10). Paid 30 x 50 cents = $15.
 // Every pose is a function of the scroll, so it runs backwards as well as forwards.
 import * as THREE from '../js/vendor/three.module.min.js';
-import { coinKit, studio, makeRenderer, smooth } from './stage.js?v=20261222c';
+import { coinKit, studio, makeRenderer, smooth } from './stage.js?v=20261222d';
 
 export const LOSE = new Set([1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 15, 16, 17, 19, 21, 22, 24, 25, 27, 28]);
 export function createTrick({ canvas, phone }) {

@@ -1,7 +1,7 @@
 // Start here: a deck of rounded cards turned by the scroll, next to one 3D object that
 // rearranges itself for each card. Card 5 lets the reader flip the coins by hand.
-import { t, lang } from './i18n.js?v=20261222c';
-import { createDeck3D, REAL } from './deck3d.js?v=20261222c';
+import { t, lang } from './i18n.js?v=20261222d';
+import { createDeck3D, REAL } from './deck3d.js?v=20261222d';
 
 const REAL_TOT = REAL.reduce((a, b) => a + b, 0);
 const cents = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '¢';

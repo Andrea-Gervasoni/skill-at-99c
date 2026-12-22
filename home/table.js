@@ -1,7 +1,7 @@
 // One dark table, four pools of light, one object per phase: a coin on its edge, a bundle of a hundred
 // notes, one note with its shadow, and a place where only the shadow is there. The scroll moves the camera.
 import * as THREE from '../js/vendor/three.module.min.js';
-import { coinKit, studio, makeRenderer, smooth, standingNote } from '../shadow/stage.js?v=20261222c';
+import { coinKit, studio, makeRenderer, smooth, standingNote } from '../shadow/stage.js?v=20261222d';
 
 const mix = (a, b, t) => a + (b - a) * t, INK = 0x030303, L = 3.5, Hn = L * 446 / 1024;
 const A = new URL('../assets/', import.meta.url).href;
@@ -52,7 +52,7 @@ export function createTable({ canvas, phone, reduced, room }) {
   const mats = place.map(o => { const s = new Set(); o.traverse(n => { if (n.material) [].concat(n.material).forEach(x => s.add(x)); }); return [...s].map(x => { if (x.isMeshStandardMaterial) x.envMap = scene.environment; return [x, x.isLineDashedMaterial ? 'opacity' : 'envMapIntensity', x.isLineDashedMaterial ? .75 : .5]; }); });
   const hemi = scene.children.find(o => o.isHemisphereLight);
   const lamps = place.map((_, i) => { const s = new THREE.SpotLight(0xfff0d8, 6, 0, .36, .85, 0); s.castShadow = true; s.shadow.mapSize.set(phone ? 768 : 1536, phone ? 768 : 1536); s.shadow.bias = -.0006; s.shadow.normalBias = .02; s.shadow.radius = 4; scene.add(s, s.target); return s; });
-  const FROM = [[-3.2, 6.2, 4.4], [-3.6, 6.2, 4.4], [-4.8, 3.9, 5], [-4.4, 4.4, 5]], BIG = [2.5, 3.9, 3.7, 3.5], TOP = [1, .6, .75, .95];
+  const FROM = [[-3.2, 6.2, 4.4], [-3.6, 6.2, 4.4], [-4.8, 3.9, 5], [-4.4, 4.4, 5]], SIZE = [[1.02, 2.04, .1, 0], [L / 2, 1.16, Hn / 2, -.42], [L / 2, Hn, .1, -.2], [1.45, 1.9, .06, -.2]], BIG = [2.5, 3.9, 3.7, 3.5], TOP = [1, .6, .75, .95];
 
   let W = 1, H = 1, tall = false, at = [], poses = [], u = 0, seen = -1, px = 0, sx = 0;
   function layout() {
@@ -107,6 +107,12 @@ export function createTable({ canvas, phone, reduced, room }) {
       door = focus === 3 && !reduced ? door + dt * 1.15 : toward(door, Math.round(door / Math.PI) * Math.PI, 3.5, dt); place[3].rotation.y = -.2 + door;
       if (u < 1.9 || Math.max(...act) > .002 || u !== seen) renderer.shadowMap.needsUpdate = true; seen = u;
       renderer.render(scene, camera);
+    },
+    // is this point of the screen on the object itself? (its box at rest, seen from the camera, plus a margin in pixels)
+    hit(i, x, y, pad = 0) {
+      const [w, h, d, r] = SIZE[i], [ax, az] = at[i], c = Math.cos(r), s = Math.sin(r); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+      for (let n = 0; n < 8; n++) { const bx = n & 1 ? w : -w, bz = n & 2 ? d : -d; v.set(ax + bx * c + bz * s, n & 4 ? h : 0, az - bx * s + bz * c).project(camera); const X = (v.x + 1) / 2 * W, Y = (1 - v.y) / 2 * H; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }
+      return x > x0 - pad && x < x1 + pad && y > y0 - pad && y < y1 + pad;
     },
     // where the name of each phase goes on the table
     anchor(i) { const [x, z] = at[i]; v.set(x + (tall ? 2.55 : 0), 0, z + (tall ? -.6 : 1.75)).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; },
