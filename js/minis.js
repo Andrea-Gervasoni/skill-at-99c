@@ -1,8 +1,8 @@
 // Small 3D figures for sections 3, 4 and the close: stacks of the same $1 sheet, with the
 // edge colour of each sheet carrying the data (green = skilled, grey = anti-skilled).
 import * as THREE from './vendor/three.module.min.js';
-import { tr } from './i18n.js?v=20261222b';
-import { sheetGeometry, billMaterial, depthMaterial, BILL_W, BILL_L, SHEET } from './scene.js?v=20261222b';
+import { tr } from './i18n.js?v=20261222c';
+import { sheetGeometry, billMaterial, depthMaterial, BILL_W, BILL_L, SHEET } from './scene.js?v=20261222c';
 
 const clamp01 = v => Math.min(1, Math.max(0, v));
 const mix = (a, b, t) => a + (b - a) * t;

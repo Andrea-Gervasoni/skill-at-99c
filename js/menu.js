@@ -3,7 +3,7 @@
 // Refraction (an SVG displacement map behind the glass) runs in Chromium only, and drops to
 // plain frosted glass when frames get slow; elsewhere the glass is frosted from the start.
 
-import { t } from './i18n.js?v=20261222b';
+import { t } from './i18n.js?v=20261222c';
 
 const chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium|Google Chrome|Microsoft Edge/.test(b.brand)));
 

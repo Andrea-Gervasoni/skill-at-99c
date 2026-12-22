@@ -1,8 +1,8 @@
-import { judge, makeRng, TARGET } from './model.js?v=20261222b';
-import { createStage, smooth } from './stage.js?v=20261222b';
-import { createTrick, LOSE } from './trick.js?v=20261222b';
-import { flatStage, flatTrick } from './flat.js?v=20261222b';
-import { createReal } from './real.js?v=20261222b';
+import { judge, makeRng, TARGET } from './model.js?v=20261222c';
+import { createStage, smooth } from './stage.js?v=20261222c';
+import { createTrick, LOSE } from './trick.js?v=20261222c';
+import { flatStage, flatTrick } from './flat.js?v=20261222c';
+import { createReal } from './real.js?v=20261222c';
 
 const N = 100, BETS = [50, 100, 200, 400];
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], clamp01 = v => Math.min(1, Math.max(0, v));

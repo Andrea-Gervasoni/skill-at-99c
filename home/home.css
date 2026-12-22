@@ -21,6 +21,7 @@ h1, h2 { font-weight: 300; letter-spacing: -.022em; text-wrap: balance; }
 /* ---------- words ---------- */
 .hero h1 { font-size: clamp(54px, 9.4vw, 148px); line-height: .94; }
 .hero p { font-size: 23px; margin-top: 18px; }
+.swap { position: relative; } .swap i { font-style: normal; } .alt, .hint { display: none; }
 .name { text-decoration: none; }
 .name b { font-weight: 300; font-variant-numeric: lining-nums; } .name span { display: block; }
 .ch__k { font-size: 23px; color: var(--ivory-2); }
@@ -42,8 +43,15 @@ h1, h2 { font-weight: 300; letter-spacing: -.022em; text-wrap: balance; }
 .is-live .stage canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s var(--out); } .is-lit .stage canvas { opacity: 1; }
 .is-live .hero { position: absolute; inset: 0 0 auto; padding: clamp(84px, 14vh, 150px) var(--gutter) 0; text-align: center; will-change: transform, opacity; }
 .is-live .names { display: block; }
-.is-live .name { position: absolute; left: 0; top: 0; text-align: center; padding: 12px 18px; font-size: 25px; line-height: 1.2; white-space: nowrap; will-change: transform; } .name span { font-size: 17px; color: var(--ivory-2); } .name:hover { color: #fff; } .name:hover b { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
-.is-live.is-tall .name { text-align: left; padding: 12px 0; }
+/* the title is the display of the menu: one line rolls out, the next rolls in */
+.is-live .swap > * { overflow: hidden; overflow: clip; padding-block: .12em .2em; margin-block: -.12em -.2em; } .is-live .swap i { display: inline-block; white-space: nowrap; transition: transform .75s var(--out); }
+.is-live .alt { display: flex; align-items: flex-end; justify-content: center; position: absolute; inset: 0; font-weight: 300; letter-spacing: -.022em; line-height: .94; } .is-live .swap--dek .alt { letter-spacing: 0; font-weight: 400; line-height: 1.45; margin-top: 0; } .is-live .swap--dek { margin-top: 30px; } .is-live .swap--dek p { margin-top: -.12em; }
+.is-live .alt i { transform: translateY(135%); } .is-live .alt.is-on i { transform: none; } .is-live .is-swapped h1 i, .is-live .is-swapped .dek i { transform: translateY(-135%); }
+.is-live.is-tall .alt { display: none; } .is-live.is-tall .dek i { white-space: normal; text-wrap: balance; } .is-live.is-tall h1 i { white-space: normal; }
+.is-live .hint { display: block; position: absolute; inset-inline: 0; bottom: 22px; text-align: center; font-size: 17px; color: var(--ivory-2); pointer-events: none; } .is-live.is-tall .hint { display: none; }
+@media (prefers-reduced-motion: reduce) { .is-live .swap i { transition-duration: .01s; } }
+.is-live .name { position: absolute; left: 0; top: 0; text-align: center; padding: 10px 18px; font-size: 30px; line-height: 1.2; white-space: nowrap; will-change: transform; } .name span { font-size: 17px; color: var(--ivory-2); } .name:hover { color: #fff; } 
+.is-live.is-tall .name { text-align: left; padding: 12px 0; transform-origin: 0 50%; }
 .is-live .ch { position: absolute; left: max(var(--gutter), calc((100vw - 1240px) / 2)); top: 50%; padding: 0; width: min(500px, 40vw); max-width: none; margin-top: 24px; translate: 0 -50%; opacity: 0; visibility: hidden; will-change: transform, opacity; }
 .is-live.is-tall .ch { left: var(--gutter); right: var(--gutter); width: auto; max-width: 620px; top: auto; bottom: max(26px, env(safe-area-inset-bottom)); translate: none; }
 @media (max-width: 760px) {
@@ -52,5 +60,6 @@ h1, h2 { font-weight: 300; letter-spacing: -.022em; text-wrap: balance; }
   .is-live .name { font-size: 24px; } .name span { font-size: 16px; }
 }
 @media (max-width: 1000px) and (min-width: 761px) { .nav__p span { display: none; } }
-@media (max-width: 760px) and (max-height: 700px) { .is-live .hero { padding-top: 72px; } .hero h1 { font-size: 46px; } .hero p { font-size: 17px; line-height: 1.25; margin-top: 6px; } .is-live .name { font-size: 21px; padding-block: 6px; } .name span { font-size: 15px; }
+@media (max-width: 760px) { .is-live .swap--dek { margin-top: 14px; } }
+@media (max-width: 760px) and (max-height: 700px) { .is-live .swap--dek { margin-top: 6px; } .is-live .hero { padding-top: 72px; } .hero h1 { font-size: 46px; } .hero p { font-size: 17px; line-height: 1.25; margin-top: 6px; } .is-live .name { font-size: 21px; padding-block: 6px; } .name span { font-size: 15px; }
   .ch__k b { font-size: 48px; } .ch h2 { font-size: 27px; margin-top: 8px; } .ch__d { font-size: 16px; line-height: 1.32; margin-top: 8px; } .ch__a { margin-top: 8px; font-size: 16px; } .ch__a a:not(.btn) { padding-block: 7px; } }

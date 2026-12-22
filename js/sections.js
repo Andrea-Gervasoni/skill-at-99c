@@ -1,9 +1,9 @@
 // Sections 3–8: research charts built from data/site_data.json.
 // Every entrance is a pure function of a ScrollTrigger progress, so it rewinds on the way up.
-import { bundles, field, compare } from './minis.js?v=20261222b';
-import { createCoin } from './coin.js?v=20261222b';
-import { createHero } from './hero.js?v=20261222b';
-import { t, tr, trSvg, lang } from './i18n.js?v=20261222b';
+import { bundles, field, compare } from './minis.js?v=20261222c';
+import { createCoin } from './coin.js?v=20261222c';
+import { createHero } from './hero.js?v=20261222c';
+import { t, tr, trSvg, lang } from './i18n.js?v=20261222c';
 
 const clamp01 = v => Math.min(1, Math.max(0, v));
 const easeOut = t => 1 - Math.pow(1 - t, 3);

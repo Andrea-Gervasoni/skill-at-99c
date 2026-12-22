@@ -1,5 +1,5 @@
 // The same two scenes as plain circles, for browsers without WebGL. Same calls, same numbers, no 3D.
-import { smooth } from './stage.js?v=20261222b';
+import { smooth } from './stage.js?v=20261222c';
 const mix = (a, b, t) => a + (b - a) * t;
 const DARK = { none: '#cfccc3', up: '#7FD08F', down: '#EE7A45', wait: '#4a4844' }, PAPER = { none: '#8f8c85', up: '#355E3B', down: '#B4532A' };
 function surface(cv) {

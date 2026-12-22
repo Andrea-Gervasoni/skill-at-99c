@@ -21,7 +21,7 @@
 if (/^#(basics|signature|method|finding|why|sensitivity|table1|results|verdict|claims|next|close|short)$/.test(location.hash)) location.replace('build/' + location.search + location.hash);
 </script>
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home/home.css?v=20261222b">
+<link rel="stylesheet" href="home/home.css?v=20261222c">
 </head>
 <body>
 <nav class="nav" aria-label="Phases">
@@ -36,13 +36,19 @@ if (/^#(basics|signature|method|finding|why|sensitivity|table1|results|verdict|c
   <div class="story" data-story>
     <div class="stage">
       <canvas data-table aria-hidden="true"></canvas>
-      <header class="hero" data-hero><h1 data-t="title">Skill or luck?</h1><p data-t="dek">One question about traders, followed through four phases.</p></header>
+      <header class="hero" data-hero>
+        <div class="swap"><h1><i data-t="title">Skill or luck?</i></h1>
+          <p class="alt" data-alt aria-hidden="true"><i data-t="h1">Most winners got lucky</i></p><p class="alt" data-alt aria-hidden="true"><i data-t="h2">Skill at 99¢</i></p><p class="alt" data-alt aria-hidden="true"><i data-t="h3">Try to fool the shadow</i></p><p class="alt" data-alt aria-hidden="true"><i data-t="h4">Fluke</i></p></div>
+        <div class="swap swap--dek"><p class="dek"><i data-t="dek">One question about traders, followed through four phases.</i></p>
+          <p class="alt" data-alt aria-hidden="true"><i data-t="m1">What the research says about luck, in two articles.</i></p><p class="alt" data-alt aria-hidden="true"><i data-t="m2">A skill test from 2026, rebuilt from zero.</i></p><p class="alt" data-alt aria-hidden="true"><i data-t="m3">A better test. You can try to make it fail.</i></p><p class="alt" data-alt aria-hidden="true"><i data-t="m4">The last phase, with a site of its own. In progress.</i></p></div>
+      </header>
       <div class="names">
         <a class="name" href="#learn" data-name="1"><b>1</b> Learn<span data-t="n1">two articles</span></a>
         <a class="name" href="#build" data-name="2"><b>2</b> Build<span data-t="n2">the first test</span></a>
         <a class="name" href="#iterate" data-name="3"><b>3</b> Iterate<span data-t="n3">the new test</span></a>
         <a class="name" href="#create" data-name="4"><b>4</b> Create<span data-t="n4">Fluke</span></a>
       </div>
+      <p class="hint" data-hint data-t="hint">Choose a phase, or scroll</p>
       <section class="ch" id="learn" data-ch>
         <p class="ch__k"><b>1</b>Learn</p>
         <h2 data-t="h1">Most winners got lucky</h2>
@@ -74,6 +80,6 @@ if (/^#(basics|signature|method|finding|why|sensitivity|table1|results|verdict|c
   <p data-t="foot2">$1 note: public domain scan, Wikimedia Commons, one side only, for education. Not legal tender. Coin of Trajan: photo by Classical Numismatic Group, CC BY-SA 2.5, via Wikimedia Commons, turned to greyscale. three.js and Lenis: MIT.</p>
 </footer>
 <script src="js/vendor/lenis.min.js"></script>
-<script type="module" src="home/home.js?v=20261222b"></script>
+<script type="module" src="home/home.js?v=20261222c"></script>
 </body>
 </html>
